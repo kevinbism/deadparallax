@@ -6,6 +6,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["exec", "vite", "preview", "-c", "vite.site.config.ts", "--port", "4173", "--strictPort"],
       "port": 4173
+    },
+    {
+      "name": "site-preview-alt",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "vite", "preview", "-c", "vite.site.config.ts", "--port", "4174", "--strictPort", "--bypass-lock"],
+      "port": 4174
     }
   ]
 }

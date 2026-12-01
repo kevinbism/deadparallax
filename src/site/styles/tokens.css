@@ -9,8 +9,9 @@
   --color-border: #2b2e35;
   --color-border-strong: #3b3f48;
   --color-text: #f0ede9;
+  /* Text tones are WCAG AA (≥ 4.5:1) on every surface, including --color-surface-elevated. */
   --color-text-muted: #96949a;
-  --color-text-faint: #6c6b71;
+  --color-text-faint: #89888d;
   --color-accent: #913f49;
   --color-accent-hover: #a64c56;
   --color-accent-subtle: #321a20;
@@ -22,7 +23,7 @@
   --tok-tag: #c98189;
   --tok-attr: #e0c9a6;
   --tok-string: #9fb7a8;
-  --tok-comment: #6c6b71;
+  --tok-comment: var(--color-text-faint);
   --tok-punct: #96949a;
 
   /* Typography */
