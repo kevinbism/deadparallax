@@ -2,11 +2,21 @@
 // Every image is procedural SVG (seeded, deterministic), rasterised to WebP with
 // Playwright's Chromium so no native image dependency is needed.
 //   pnpm art            → writes src/site/assets/art/*.webp
+//
+// Sharpness notes:
+// - Encoding is lossless WebP (Chromium encodes quality 1 as VP8L). Lossy WebP
+//   always subsamples chroma (4:2:0), which smears saturated red edges on dark
+//   backgrounds and blocks up the halftone dots; for flat vector art lossless is
+//   also smaller.
+// - Every output width is rasterised natively from the vector source (the SVG's
+//   width/height are set to the output size), never downscaled from a bitmap.
+// - Widths cover the on-screen size × data-scale × a 2x display: the parallax
+//   transform enlarges the image, so a "right-sized" file would still be upscaled.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const OUT = new URL('../src/site/assets/art/', import.meta.url);
-const QUALITY = 0.8;
+const QUALITY = 0.95;
 
 const C = {
   bg: '#0D0E11',
@@ -75,19 +85,26 @@ const burst = (w, h, cx, cy, rays, colorA, colorB, rand) => {
   return out;
 };
 
+// No width/height here: they are set per output size so each file is rasterised natively.
 const svg = (w, h, defs, body) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs}</defs>${body}</svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs>${defs}</defs>${body}</svg>`;
 
 const ARTWORK = [
-  {
-    name: 'hero',
-    size: [2400, 1350],
-    widths: [1280, 2400],
+  // Hero: landscape for wide screens, portrait for phones (a tall hero section would
+  // otherwise crop a thin slice out of the landscape file and upscale it heavily).
+  ...[
+    ['hero', [2400, 1350], [1280, 2400, 3840]],
+    ['hero-tall', [1080, 1920], [800, 1400, 2100]],
+  ].map(([name, size, widths]) => ({
+    name,
+    size,
+    widths,
     draw(w, h) {
       const rand = random(7);
-      const cx = w * 0.68;
-      const cy = h * 0.4;
-      const r = h * 0.27;
+      const tall = h > w;
+      const cx = w * (tall ? 0.62 : 0.68);
+      const cy = h * (tall ? 0.34 : 0.4);
+      const r = Math.min(w, h) * (tall ? 0.34 : 0.27);
       return svg(
         w,
         h,
@@ -108,11 +125,11 @@ const ARTWORK = [
          <polygon points="0,${h * 0.74} ${w * 0.05},${h * 0.72} ${w * 0.38},${h}  ${w * 0.34},${h}" fill="${C.bg}"/>`,
       );
     },
-  },
+  })),
   {
     name: 'city',
     size: [1800, 1200],
-    widths: [900, 1800],
+    widths: [900, 1800, 2400],
     draw(w, h) {
       const rand = random(21);
       return svg(
@@ -155,8 +172,8 @@ const ARTWORK = [
     },
   },
   ...[
-    ['burst-wide', [2400, 1350], [1280, 2400], 0.5, 0.55],
-    ['burst-tall', [1200, 1800], [800, 1200], 0.5, 0.42],
+    ['burst-wide', [2400, 1350], [1280, 2400, 3840], 0.5, 0.55],
+    ['burst-tall', [1200, 1800], [800, 1800], 0.5, 0.42],
   ].map(([name, size, widths, ux, uy]) => ({
     name,
     size,
@@ -231,7 +248,7 @@ const ARTWORK = [
   ].map(([name, draw], index) => ({
     name,
     size: [1200, 900],
-    widths: [600, 1200],
+    widths: [600, 1200, 1800],
     draw: (w, h) => svg(w, h, '', draw(w, h, random(100 + index))),
   })),
 ];
@@ -242,9 +259,10 @@ const page = await browser.newPage();
 
 for (const art of ARTWORK) {
   const [w, h] = art.size;
-  const source = art.draw(w, h);
+  const vector = art.draw(w, h);
   for (const width of art.widths) {
     const height = Math.round((width * h) / w);
+    const source = vector.replace('<svg ', `<svg width="${width}" height="${height}" `);
     const base64 = await page.evaluate(
       async ({ source, width, height, quality }) => {
         const image = new Image();
@@ -253,7 +271,8 @@ for (const art of ARTWORK) {
         const canvas = document.createElement('canvas');
         canvas.width = width;
         canvas.height = height;
-        canvas.getContext('2d').drawImage(image, 0, 0, width, height);
+        // Same size as the SVG's own width/height: a 1:1 copy, no resampling.
+        canvas.getContext('2d', { alpha: false }).drawImage(image, 0, 0);
         return canvas.toDataURL('image/webp', quality).split(',')[1];
       },
       { source, width, height, quality: QUALITY },

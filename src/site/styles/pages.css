@@ -16,12 +16,19 @@
   min-height: min(88vh, 820px);
   padding-block: var(--space-9) var(--space-10);
   background: var(--color-bg) url('../assets/art/hero-2400.webp') 68% center / cover no-repeat;
+  /* Cover × data-scale × device density: the 1x file is already 2400 px wide. */
+  background-image: image-set(url('../assets/art/hero-2400.webp') 1x, url('../assets/art/hero-3840.webp') 2x);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%);
 }
 
-@media (max-width: 900px) {
+/* Phones in portrait: the hero is taller than wide, so use the portrait artwork. */
+@media (max-aspect-ratio: 2 / 3) {
   .hero {
-    background-image: url('../assets/art/hero-1280.webp');
+    background-image: image-set(
+      url('../assets/art/hero-tall-800.webp') 1x,
+      url('../assets/art/hero-tall-1400.webp') 2x,
+      url('../assets/art/hero-tall-2100.webp') 3x
+    );
   }
 }
 
@@ -198,18 +205,19 @@
   min-height: 640px;
   padding-block: var(--space-9);
   background: var(--color-bg) url('../assets/art/burst-wide-2400.webp') center / cover no-repeat;
+  background-image: image-set(url('../assets/art/burst-wide-2400.webp') 1x, url('../assets/art/burst-wide-3840.webp') 2x);
   clip-path: polygon(0 56px, 100% 0, 100% calc(100% - 56px), 0 100%);
 }
 
 @media (max-width: 1100px) {
   .bg-demo {
-    background-image: url('../assets/art/burst-wide-1280.webp');
+    background-image: image-set(url('../assets/art/burst-wide-1280.webp') 1x, url('../assets/art/burst-wide-2400.webp') 2x, url('../assets/art/burst-wide-3840.webp') 3x);
   }
 }
 
 @media (max-aspect-ratio: 4 / 5) {
   .bg-demo {
-    background-image: url('../assets/art/burst-tall-1200.webp');
+    background-image: image-set(url('../assets/art/burst-tall-800.webp') 1x, url('../assets/art/burst-tall-1800.webp') 2x);
   }
 }
 
