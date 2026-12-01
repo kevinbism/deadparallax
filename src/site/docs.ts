@@ -17,32 +17,6 @@ const setupSidebar = (): void => {
   });
 };
 
-/** Highlights the section currently being read. */
-const setupScrollSpy = (): void => {
-  const links = new Map<string, HTMLAnchorElement>();
-  document.querySelectorAll<HTMLAnchorElement>('.docs-nav a[href^="#"]').forEach((link) => {
-    links.set(link.hash.slice(1), link);
-  });
-  const visible = new Set<string>();
-  const order = [...links.keys()];
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target.id);
-        else visible.delete(entry.target.id);
-      }
-      const current = order.find((id) => visible.has(id));
-      if (!current) return;
-      links.forEach((link, id) => link.setAttribute('aria-current', String(id === current)));
-    },
-    { rootMargin: '-80px 0px -55% 0px' },
-  );
-  order.forEach((id) => {
-    const section = document.getElementById(id);
-    if (section) observer.observe(section);
-  });
-};
-
 /** Plots each easing preset from the library's own easing functions. */
 const drawCurves = (): void => {
   document.querySelectorAll<HTMLElement>('[data-curve]').forEach((figure) => {
@@ -69,5 +43,4 @@ const drawCurves = (): void => {
 
 setupCommon();
 setupSidebar();
-setupScrollSpy();
 drawCurves();

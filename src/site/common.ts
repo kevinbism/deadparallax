@@ -84,6 +84,136 @@ const setupNavigation = (): void => {
   });
 };
 
+/**
+ * Scroll spy for in-page navigation (header `.nav` and docs `.docs-nav`): the
+ * link(s) of the section being read get `aria-current="true"`.
+ *
+ * - Scroll: the current section is the last one whose top has crossed a line
+ *   about a third of the way down the viewport, so unlinked content between two
+ *   linked sections belongs to the earlier one and nothing is active above the
+ *   first. At the very bottom of the page the last visible section wins, so
+ *   short final sections can still become active.
+ * - Click (and back/forward): the target is activated at once and stays pinned
+ *   through the smooth scroll (no flashing of the sections passed on the way)
+ *   and afterwards, until the user scrolls again: a short last section that
+ *   cannot reach the top must not lose to the bottom-of-page rule. The end of
+ *   the link's scroll is `scrollend`, or 150 ms without scroll events where
+ *   that event is not supported.
+ */
+const setupScrollSpy = (): void => {
+  const groups = new Map<HTMLElement, HTMLAnchorElement[]>();
+  document
+    .querySelectorAll<HTMLAnchorElement>('.nav a[href^="#"], .docs-nav a[href^="#"]')
+    .forEach((link) => {
+      const section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!section) return;
+      groups.set(section, [...(groups.get(section) ?? []), link]);
+    });
+  if (!groups.size) return;
+
+  const sections = [...groups.keys()].sort((a, b) =>
+    a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+  );
+  const root = document.documentElement;
+  let paddingTop = 0;
+  let current: HTMLElement | null | undefined;
+  let pinned: HTMLElement | null = null;
+  let settled = false;
+  let frame = 0;
+
+  const render = (section: HTMLElement | null): void => {
+    if (section === current) return;
+    current = section;
+    groups.forEach((links, owner) => {
+      for (const link of links) {
+        if (owner === section) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  const atBottom = (): boolean => Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 2;
+
+  const measure = (): HTMLElement | null => {
+    // A section scrolled to by a link sits at `scroll-padding-top`; allow for rounding.
+    const line = Math.max(paddingTop + 2, innerHeight * 0.35);
+    const bottom = atBottom();
+    let found: HTMLElement | null = null;
+    for (const section of sections) {
+      const top = section.getBoundingClientRect().top;
+      if (top <= line || (bottom && top < innerHeight)) found = section;
+    }
+    return found;
+  };
+
+  /** Whether a link's scroll reached its section (or the page can't scroll any further). */
+  const arrived = (section: HTMLElement, orBottom: boolean): boolean =>
+    Math.abs(section.getBoundingClientRect().top - paddingTop) <= 2 || (orBottom && atBottom());
+
+  const update = (): void => {
+    frame = 0;
+    render(pinned ?? measure());
+  };
+  const schedule = (): void => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  // A pin lasts through the link's scroll; once that scroll ends it stays until
+  // the user scrolls again, unless the scroll was cut short (e.g. by the wheel).
+  const settle = (): void => {
+    settled = true;
+    if (pinned && !arrived(pinned, true)) {
+      pinned = null;
+      schedule();
+    }
+  };
+  const hasScrollEnd = 'onscrollend' in window;
+  let quiet = 0;
+  const awaitSettle = (): void => {
+    if (hasScrollEnd) return;
+    window.clearTimeout(quiet);
+    quiet = window.setTimeout(settle, 150);
+  };
+  const pin = (hash: string): void => {
+    const section = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!section || !groups.has(section)) return;
+    pinned = section;
+    render(section);
+    // Already in place: no scroll will follow.
+    settled = arrived(section, false);
+    if (!settled) awaitSettle();
+  };
+  const readPadding = (): void => {
+    paddingTop = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  };
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href*="#"]');
+    if (!link || link.origin + link.pathname !== location.origin + location.pathname) return;
+    pin(link.hash);
+  });
+  addEventListener('hashchange', () => pin(location.hash));
+  addEventListener(
+    'scroll',
+    () => {
+      if (pinned && !settled) awaitSettle();
+      else pinned = null;
+      schedule();
+    },
+    { passive: true },
+  );
+  if (hasScrollEnd) addEventListener('scrollend', () => pinned && !settled && settle());
+  addEventListener('resize', () => {
+    readPadding();
+    schedule();
+  });
+
+  readPadding();
+  update();
+};
+
 /** Paint the filled part of WebKit range tracks (Firefox uses ::-moz-range-progress). */
 export const updateRangeFill = (input: HTMLInputElement): void => {
   const min = Number(input.min || 0);
@@ -93,6 +223,7 @@ export const updateRangeFill = (input: HTMLInputElement): void => {
 
 export const setupCommon = (): void => {
   setupNavigation();
+  setupScrollSpy();
   setupCopyButtons();
   document.querySelectorAll<HTMLInputElement>('input[type="range"]').forEach((input) => {
     updateRangeFill(input);
