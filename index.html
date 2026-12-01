@@ -24,6 +24,28 @@
       href="/favicon.svg"
       type="image/svg+xml"
     />
+    <!-- Linked (not imported from JS) so it is render-blocking in dev too: no unstyled flash. -->
+    <link
+      rel="stylesheet"
+      href="./src/site/styles/site.css"
+    />
+    <!-- The hero background is the LCP element: fetch it in parallel with the CSS, at high priority. -->
+    <link
+      rel="preload"
+      as="image"
+      href="./src/site/assets/art/hero-2400.webp"
+      imagesrcset="./src/site/assets/art/hero-2400.webp 1x, ./src/site/assets/art/hero-3840.webp 2x"
+      media="(min-aspect-ratio: 2/3)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="./src/site/assets/art/hero-tall-800.webp"
+      imagesrcset="./src/site/assets/art/hero-tall-800.webp 1x, ./src/site/assets/art/hero-tall-1400.webp 2x, ./src/site/assets/art/hero-tall-2100.webp 3x"
+      media="(max-aspect-ratio: 2/3)"
+      fetchpriority="high"
+    />
     <script
       type="module"
       src="./src/site/main.ts"
@@ -50,6 +72,8 @@
         >
           <svg
             class="brand__mark"
+            width="30"
+            height="30"
             viewBox="0 0 32 32"
             aria-hidden="true"
           >

@@ -1,5 +1,3 @@
-import './styles/site.css';
-
 /** Copy text to the clipboard, falling back to a hidden textarea + execCommand. */
 export const copyText = async (text: string): Promise<boolean> => {
   try {
