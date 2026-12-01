@@ -95,11 +95,12 @@ test.describe('scheduling', () => {
       return values;
     });
     const end = samples[samples.length - 1]!;
-    expect(end).toBeGreaterThan(start);
+    // Vertical images move against the scroll: scrolling down lowers translateY.
+    expect(end).toBeLessThan(start);
     // The element glides: several distinct intermediate positions, never overshooting.
-    const intermediate = new Set(samples.filter((v) => v > start && v < end));
+    const intermediate = new Set(samples.filter((v) => v < start && v > end));
     expect(intermediate.size).toBeGreaterThanOrEqual(3);
-    expect(Math.max(...samples)).toBeLessThanOrEqual(end);
+    expect(Math.min(...samples)).toBeGreaterThanOrEqual(end);
     // Once settled, more waiting changes nothing.
     await sleep(page, 300);
     expect((await readTransform(img))!.y).toBe(end);
@@ -128,7 +129,7 @@ test.describe('scheduling', () => {
     await expect.poll(() => readTransform(img)).not.toBeNull();
     const before = (await readTransform(img))!.y;
     await page.locator('#scroller').evaluate((el) => el.scrollTo(0, 300));
-    await expect.poll(async () => (await readTransform(img))!.y).toBeGreaterThan(before);
+    await expect.poll(async () => (await readTransform(img))!.y).toBeLessThan(before);
   });
 });
 

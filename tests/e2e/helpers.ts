@@ -84,7 +84,7 @@ export const expectedImageOffset = (img: Locator, scale: number, horizontal: boo
       const vh = window.innerHeight;
       const p = Math.min(1, Math.max(0, (vh - box.top) / (vh + box.height)));
       const size = h ? el.offsetWidth : el.offsetHeight;
-      return (p * 2 - 1) * ((s - 1) * size) / 2;
+      return (h ? p * 2 - 1 : 1 - p * 2) * ((s - 1) * size) / 2;
     },
     [scale, horizontal] as const,
   );

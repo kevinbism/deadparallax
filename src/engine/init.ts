@@ -77,7 +77,7 @@ export const init = (): void => {
       const height = rect.height / scale;
       const top = rect.top + (rect.height - height) / 2 - (item.clip ? 0 : item.y);
       const cfg = item.cfg;
-      const target = offset(progress(top, height, viewportHeight), cfg.horizontal ? width : height, cfg.scale);
+      const target = offset(progress(top, height, viewportHeight), cfg.horizontal ? width : height, cfg.scale, cfg.horizontal);
       item.t = item.snap || Math.abs(target - item.sm.target) >= DEAD_BAND ? target : item.sm.target;
     }
 

@@ -26,11 +26,11 @@ test.describe('image targets', () => {
     }
   });
 
-  test('image travels down relative to its container while the page scrolls down', async ({ page }) => {
+  test('image travels up relative to its container while the page scrolls down', async ({ page }) => {
     const v = page.locator('#v');
     const before = (await readTransform(v))!.y;
     await scrollToY(page, 200);
-    await expect.poll(async () => (await readTransform(v))!.y).toBeGreaterThan(before);
+    await expect.poll(async () => (await readTransform(v))!.y).toBeLessThan(before);
   });
 
   test('horizontal image moves on the X axis only, driven by vertical scroll', async ({ page }) => {

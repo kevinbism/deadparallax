@@ -42,16 +42,24 @@ describe('offset', () => {
     expect(maxOffset(1000, 1)).toBe(0);
   });
 
-  it('spans exactly −max … +max across the viewport', () => {
-    expect(offset(0, 500, 1.2)).toBeCloseTo(-50);
-    expect(offset(0.5, 500, 1.2)).toBeCloseTo(0);
-    expect(offset(1, 500, 1.2)).toBeCloseTo(50);
+  it('vertical spans exactly +max … −max across the viewport (moves against the scroll)', () => {
+    expect(offset(0, 500, 1.2, false)).toBeCloseTo(50);
+    expect(offset(0.5, 500, 1.2, false)).toBeCloseTo(0);
+    expect(offset(1, 500, 1.2, false)).toBeCloseTo(-50);
+  });
+
+  it('horizontal spans exactly −max … +max across the viewport (left to right)', () => {
+    expect(offset(0, 500, 1.2, true)).toBeCloseTo(-50);
+    expect(offset(0.5, 500, 1.2, true)).toBeCloseTo(0);
+    expect(offset(1, 500, 1.2, true)).toBeCloseTo(50);
   });
 
   it('never reveals an edge of the scaled layer', () => {
-    for (const scale of [1.05, 1.2, 1.5, 2, 3]) {
-      for (let p = 0; p <= 1; p += 0.05) {
-        expect(Math.abs(offset(p, 600, scale))).toBeLessThanOrEqual(maxOffset(600, scale) + 1e-9);
+    for (const horizontal of [false, true]) {
+      for (const scale of [1.05, 1.2, 1.5, 2, 3]) {
+        for (let p = 0; p <= 1; p += 0.05) {
+          expect(Math.abs(offset(p, 600, scale, horizontal))).toBeLessThanOrEqual(maxOffset(600, scale) + 1e-9);
+        }
       }
     }
   });
@@ -59,11 +67,12 @@ describe('offset', () => {
   it('uses the axis size it is given (height for vertical, width for horizontal)', () => {
     const height = 400;
     const width = 1200;
-    expect(offset(1, height, 1.2)).toBeCloseTo(40);
-    expect(offset(1, width, 1.2)).toBeCloseTo(120);
+    expect(offset(1, height, 1.2, false)).toBeCloseTo(-40);
+    expect(offset(1, width, 1.2, true)).toBeCloseTo(120);
   });
 
   it('scales linearly with the scale factor', () => {
-    expect(offset(1, 1000, 1.4)).toBeCloseTo(2 * offset(1, 1000, 1.2));
+    expect(offset(1, 1000, 1.4, false)).toBeCloseTo(2 * offset(1, 1000, 1.2, false));
+    expect(offset(1, 1000, 1.4, true)).toBeCloseTo(2 * offset(1, 1000, 1.2, true));
   });
 });

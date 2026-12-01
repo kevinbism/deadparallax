@@ -19,10 +19,13 @@ export const progress = (top: number, height: number, viewportHeight: number): n
  * Translation for a layer scaled by `scale` around its centre.
  * The scaled layer overhangs its box by (scale − 1) · size / 2 on each side,
  * so moving within ±that range never reveals an edge.
- * The layer starts shifted towards the top/left and travels down/right while
- * the page scrolls up, so it appears to move slower than the content.
+ *
+ * Vertical: the layer starts shifted down and travels up while the page
+ * scrolls down, i.e. against the scroll direction (it rises inside its frame).
+ * Horizontal: the layer starts shifted left and travels right while the page
+ * scrolls down.
  */
 export const maxOffset = (size: number, scale: number): number => ((scale - 1) * size) / 2;
 
-export const offset = (p: number, size: number, scale: number): number =>
-  (p * 2 - 1) * maxOffset(size, scale);
+export const offset = (p: number, size: number, scale: number, horizontal: boolean): number =>
+  (horizontal ? p * 2 - 1 : 1 - p * 2) * maxOffset(size, scale);
