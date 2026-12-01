@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture: image targets</title>
+    <style>
+      body { margin: 0; font: 16px/1.4 system-ui, sans-serif; }
+      .box { position: relative; width: 80vw; height: 300px; margin: 80px auto 50vh; overflow: hidden; }
+      .box img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .tail { height: 300vh; }
+    </style>
+    <script src="/dist/deadparallax.min.js" defer></script>
+  </head>
+  <body>
+    <div class="box" id="box-v">
+      <img id="v" class="deadparallax" alt="vertical" data-scale="1.5"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' height='900' fill='%23913F49'/%3E%3C/svg%3E" />
+    </div>
+    <div class="box" id="box-h">
+      <img id="h" class="deadparallax" alt="horizontal" data-orientation="horizontal" data-scale="1.4"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' height='900' fill='%23321A20'/%3E%3C/svg%3E" />
+    </div>
+    <div class="box" id="box-invalid">
+      <img id="invalid" class="deadparallax" alt="invalid" data-orientation="diagonal" data-scale="abc" data-delay="-3" data-easing="bounce"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' height='900' fill='%2396949A'/%3E%3C/svg%3E" />
+    </div>
+    <div class="box" id="box-missing">
+      <img id="missing" class="deadparallax" alt="missing"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' height='900' fill='%231C1F25'/%3E%3C/svg%3E" />
+    </div>
+    <div class="tail"></div>
+    <div class="box" id="box-far">
+      <img id="far" class="deadparallax" alt="far"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' height='900' fill='%23A64C56'/%3E%3C/svg%3E" />
+    </div>
+    <div class="tail"></div>
+  </body>
+</html>

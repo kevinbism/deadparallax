@@ -1,0 +1,33 @@
+{
+  "name": "deadparallax",
+  "version": "1.0.0",
+  "description": "Ultra-lightweight, dependency-free, auto-initialising parallax library configured entirely through HTML data attributes.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
+  "files": [
+    "dist/deadparallax.min.js"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm build:lib && pnpm build:site",
+    "build:lib": "vite build -c vite.lib.config.ts && node scripts/report-size.mjs",
+    "build:site": "vite build -c vite.site.config.ts",
+    "preview": "vite preview -c vite.site.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "art": "node scripts/render-art.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource/unbounded": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

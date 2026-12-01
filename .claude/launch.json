@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-preview",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "vite", "preview", "-c", "vite.site.config.ts", "--port", "4173", "--strictPort"],
+      "port": 4173
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documentation — DeadParallax</title>
+    <meta name="description" content="How to integrate DeadParallax: installation, image and CSS background parallax, every data attribute, performance, compatibility and accessibility." />
+    <meta name="theme-color" content="#0D0E11" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="../src/site/docs.ts"></script>
+    <script src="../deadparallax.min.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="../" aria-label="DeadParallax home">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#913F49" />
+            <rect x="6" y="9" width="14" height="14" rx="2" fill="#0D0E11" />
+            <rect x="12" y="13" width="14" height="10" rx="2" fill="#F0EDE9" />
+            <path d="M8 27 26 5" stroke="#0D0E11" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+          <span class="brand__name">Dead<b>Parallax</b></span>
+        </a>
+        <button class="btn btn--ghost btn--sm nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <a href="../#demos">Demos</a>
+          <a href="../#playground">Playground</a>
+          <a href="../#install">Install</a>
+          <a href="./" aria-current="page">Docs</a>
+          <a class="btn btn--primary btn--sm" href="../deadparallax.min.js" download>Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap docs-layout">
+      <details class="docs-nav" open>
+        <summary>On this page</summary>
+        <p class="docs-nav__label">Documentation</p>
+        <ol>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#installation">Installation</a></li>
+          <li><a href="#image">Image elements</a></li>
+          <li><a href="#background">CSS backgrounds</a></li>
+          <li><a href="#orientation">Orientation</a></li>
+          <li><a href="#scale">Scale</a></li>
+          <li><a href="#delay">Delay</a></li>
+          <li><a href="#easing">Easing</a></li>
+          <li><a href="#multiple">Multiple elements</a></li>
+          <li><a href="#performance">Performance</a></li>
+          <li><a href="#compatibility">Browser compatibility</a></li>
+          <li><a href="#accessibility">Accessibility</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ol>
+      </details>
+
+      <main class="docs-content" id="main">
+        <header>
+          <p class="eyebrow">Documentation · v1.0</p>
+          <h1>Everything you need, nothing you don't.</h1>
+          <p class="lead">
+            DeadParallax is configured entirely in HTML. This page covers every attribute, both target types and all
+            the edge cases — you never need to read the library source.
+          </p>
+        </header>
+
+        <!-- 1 -->
+        <section class="doc-section" id="introduction" aria-labelledby="h-introduction">
+          <h2 id="h-introduction">Introduction</h2>
+          <p>
+            DeadParallax adds scroll-driven parallax to images and CSS backgrounds. It is a single self-executing file
+            of {{dp:raw}} KB ({{dp:gzip}} KB gzipped) with no dependencies. When the page loads it finds every element
+            with the <code>deadparallax</code> class and animates it; elements are configured with four optional
+            <code>data-*</code> attributes.
+          </p>
+          <ul>
+            <li><strong>No JavaScript to write.</strong> No import, no constructor, no <code>init()</code> call, nothing added to <code>window</code>.</li>
+            <li><strong>Two target types.</strong> <code>&lt;img&gt;</code> elements and any element with a CSS <code>background-image</code>.</li>
+            <li><strong>Two axes.</strong> Vertical or horizontal movement, both driven by normal vertical scrolling.</li>
+            <li><strong>Smoothing that ignores your monitor.</strong> Optional follow-through behaves the same at 60, 120 or 144 Hz.</li>
+            <li><strong>Quiet by design.</strong> One shared animation loop that stops completely while nothing moves.</li>
+          </ul>
+          <template data-snippet data-lang="html" data-title="The smallest possible integration">
+            <script src="/deadparallax.min.js" defer></script>
+
+            <div style="overflow: hidden; height: 400px">
+              <img src="/images/city.webp" alt="" class="deadparallax"
+                style="width: 100%; height: 100%; object-fit: cover">
+            </div>
+          </template>
+        </section>
+
+        <!-- 2 -->
+        <section class="doc-section" id="installation" aria-labelledby="h-installation">
+          <h2 id="h-installation">Installation</h2>
+          <p>
+            Download <a href="../deadparallax.min.js" download>deadparallax.min.js</a>, put it next to your other
+            static files and reference it with a normal script tag. That is the entire setup.
+          </p>
+          <template data-snippet data-lang="html" data-title="Recommended: head + defer">
+            <head>
+              <script src="/js/deadparallax.min.js" defer></script>
+            </head>
+          </template>
+          <p>Other placements work too — the library waits for the document to be parsed when it has to:</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Placement</th><th>Behaviour</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>&lt;head&gt;</code> + <code>defer</code></td><td>Runs after parsing, before <code>DOMContentLoaded</code>. Recommended.</td></tr>
+                <tr><td><code>&lt;head&gt;</code>, no attribute</td><td>Waits for <code>DOMContentLoaded</code>, then initialises.</td></tr>
+                <tr><td>End of <code>&lt;body&gt;</code></td><td>Initialises immediately.</td></tr>
+                <tr><td><code>async</code></td><td>Works; initialises as soon as both the script and the DOM are ready.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>Static scan.</strong> Elements are collected once, when the library starts. Elements inserted later
+            (for example by a client-side router) are not picked up. Attribute changes on elements that were present
+            at start-up <em>are</em> applied live.
+          </div>
+          <p>
+            If a page has no <code>.deadparallax</code> element, the library returns immediately: no listeners, no
+            observers, no animation frames.
+          </p>
+        </section>
+
+        <!-- 3 -->
+        <section class="doc-section" id="image" aria-labelledby="h-image">
+          <h2 id="h-image">Basic HTML image integration</h2>
+          <p>
+            Put the class on an <code>&lt;img&gt;</code>. The image is scaled up and moved with a GPU-friendly
+            <code>transform</code>, so it needs a container that clips it and gives it a size.
+          </p>
+          <template data-snippet data-lang="html" data-title="index.html">
+            <div class="parallax-container">
+              <img
+                src="/images/example.webp"
+                alt="Example image"
+                class="deadparallax"
+                data-orientation="vertical"
+                data-scale="1.25"
+                data-delay="0.15"
+                data-easing="ease-out"
+              >
+            </div>
+          </template>
+          <template data-snippet data-lang="css" data-title="styles.css — recommended container setup">
+            .parallax-container {
+              position: relative;
+              overflow: hidden;        /* required: clips the enlarged image */
+              aspect-ratio: 16 / 9;    /* or a fixed height */
+              border-radius: 16px;     /* optional, clipping follows it */
+            }
+
+            .parallax-container img {
+              display: block;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;       /* fill the frame without distortion */
+            }
+          </template>
+          <h3>Why each rule matters</h3>
+          <ul>
+            <li><code>overflow: hidden</code> on the container hides the enlarged edges. Without it the scaled image spills over the surrounding layout.</li>
+            <li>A size on the container (<code>height</code> or <code>aspect-ratio</code>) keeps the layout stable while the image loads.</li>
+            <li><code>width/height: 100%</code> and <code>object-fit: cover</code> make the image fill the frame exactly; the parallax range is computed from the image's own box.</li>
+          </ul>
+          <div class="callout">
+            <strong>The library owns the image's <code>transform</code>.</strong> Do not set your own
+            <code>transform</code>, <code>translate</code>, <code>scale</code> or a <code>transition</code> on the
+            <code>&lt;img&gt;</code> itself — put such styles on the container instead. <code>srcset</code>,
+            <code>sizes</code>, <code>loading="lazy"</code> and <code>decoding="async"</code> are all fine.
+          </div>
+        </section>
+
+        <!-- 4 -->
+        <section class="doc-section" id="background" aria-labelledby="h-background">
+          <h2 id="h-background">CSS background image integration</h2>
+          <p>
+            Any element that is not an <code>&lt;img&gt;</code> is treated as a background target. Its
+            <code>background-image</code> is moved on a dedicated layer behind the element's content, so text, buttons
+            and other children never move.
+          </p>
+          <template data-snippet data-lang="html" data-title="index.html">
+            <div
+              class="hero-background deadparallax"
+              data-orientation="horizontal"
+              data-scale="1.3"
+              data-delay="0.2"
+              data-easing="ease-in-out"
+              style="background-image: url('/images/background.webp');"
+            >
+              <div class="hero-content">
+                <h2>Background Parallax</h2>
+              </div>
+            </div>
+          </template>
+          <template data-snippet data-lang="css" data-title="styles.css">
+            .hero-background {
+              min-height: 70vh;
+              background-color: #0d0e11;   /* stays visible while the image loads */
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+            }
+          </template>
+
+          <h3>What the library does to the element</h3>
+          <ol>
+            <li>Inserts one <code>&lt;div aria-hidden="true" data-deadparallax-layer&gt;</code> as the first child. It is absolutely positioned, clipped to the element (including <code>border-radius</code>), ignores the pointer and sits behind all content.</li>
+            <li>Copies the computed <code>background-image</code>, <code>background-size</code>, <code>background-position</code> and <code>background-repeat</code> to the moving layer.</li>
+            <li>Hides the original image with an inline <code>background-image: none</code>. <code>background-color</code> is kept and shows behind the layer.</li>
+            <li>Adds <code>position: relative</code> only if the element is <code>static</code>, and <code>isolation: isolate</code> so the layer stays above the element's own background but below its children.</li>
+          </ol>
+          <p>The element's <code>overflow</code> is not changed: children may still overflow it.</p>
+
+          <h3>Responsive backgrounds</h3>
+          <p>
+            Backgrounds that change with media queries or <code>image-set()</code> keep working: after a viewport
+            resize, every background host is re-read in one batch and the layers are updated if needed.
+          </p>
+          <template data-snippet data-lang="css" data-title="Different art for portrait screens">
+            .hero-background { background-image: url('/images/wide.webp'); }
+
+            @media (max-aspect-ratio: 4 / 5) {
+              .hero-background { background-image: url('/images/tall.webp'); }
+            }
+          </template>
+          <div class="callout">
+            <strong>Not supported:</strong> <code>background-attachment: fixed</code> (it fights the parallax
+            transform). Multiple comma-separated backgrounds and gradients are copied as-is and move together.
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section class="doc-section" id="orientation" aria-labelledby="h-orientation">
+          <h2 id="h-orientation">Orientation — <code>data-orientation</code></h2>
+          <p>Chooses the axis the image travels along.</p>
+          <dl class="attr-meta">
+            <div><dt>Accepted</dt><dd>vertical · horizontal</dd></div>
+            <div><dt>Default</dt><dd>vertical</dd></div>
+            <div><dt>Invalid value</dt><dd>→ vertical</dd></div>
+          </dl>
+          <ul>
+            <li><code>vertical</code> — the image moves on the Y axis as the user scrolls.</li>
+            <li><code>horizontal</code> — the image moves on the X axis, still driven by normal vertical scrolling. The page never scrolls sideways.</li>
+          </ul>
+          <p>Values are case-insensitive and surrounding whitespace is ignored.</p>
+          <template data-snippet data-lang="html" data-title="Example">
+            <img src="/images/panorama.webp" alt="" class="deadparallax" data-orientation="horizontal">
+          </template>
+          <div class="doc-demo">
+            <figure>
+              <div class="frame"><img class="deadparallax" src="../src/site/assets/art/panorama-1400.webp" width="1400" height="500" alt="" loading="lazy" data-scale="1.3" /></div>
+              <figcaption>data-orientation="vertical"</figcaption>
+            </figure>
+            <figure>
+              <div class="frame"><img class="deadparallax" src="../src/site/assets/art/panorama-1400.webp" width="1400" height="500" alt="" loading="lazy" data-orientation="horizontal" data-scale="1.3" /></div>
+              <figcaption>data-orientation="horizontal"</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 6 -->
+        <section class="doc-section" id="scale" aria-labelledby="h-scale">
+          <h2 id="h-scale">Scale — <code>data-scale</code></h2>
+          <p>Enlarges the image. The extra size is the room the image can travel without revealing an edge.</p>
+          <dl class="attr-meta">
+            <div><dt>Accepted</dt><dd>number &gt; 1 (max 3)</dd></div>
+            <div><dt>Default</dt><dd>1.2</dd></div>
+            <div><dt>Invalid value</dt><dd>→ 1.2 · above 3 → 3</dd></div>
+          </dl>
+          <p>
+            The image travels <code>±(scale − 1) × size / 2</code> pixels, where <em>size</em> is the image height
+            (vertical) or width (horizontal). A 500&nbsp;px tall image with <code>data-scale="1.2"</code> moves 50&nbsp;px
+            either way while it crosses the viewport. Values are plain numbers: <code>"1.5"</code> is valid,
+            <code>"1.5x"</code> and <code>"150%"</code> are not.
+          </p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Value</th><th>Feel</th></tr></thead>
+              <tbody>
+                <tr><td>1.05 – 1.15</td><td>Barely there; good for large hero images and text-heavy pages.</td></tr>
+                <tr><td>1.2 – 1.35</td><td>Clearly visible depth. The sweet spot for most designs.</td></tr>
+                <tr><td>1.4 – 2</td><td>Dramatic; the image is cropped considerably.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <template data-snippet data-lang="html" data-title="Example">
+            <img src="/images/city.webp" alt="" class="deadparallax" data-scale="1.4">
+          </template>
+          <div class="doc-demo">
+            <figure>
+              <div class="frame"><img class="deadparallax" src="../src/site/assets/art/city-900.webp" width="900" height="600" alt="" loading="lazy" data-scale="1.1" /></div>
+              <figcaption>data-scale="1.1"</figcaption>
+            </figure>
+            <figure>
+              <div class="frame"><img class="deadparallax" src="../src/site/assets/art/city-900.webp" width="900" height="600" alt="" loading="lazy" data-scale="1.6" /></div>
+              <figcaption>data-scale="1.6"</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 7 -->
+        <section class="doc-section" id="delay" aria-labelledby="h-delay">
+          <h2 id="h-delay">Delay — <code>data-delay</code></h2>
+          <p>Adds follow-through: instead of tracking the scroll position exactly, the image glides after it.</p>
+          <dl class="attr-meta">
+            <div><dt>Accepted</dt><dd>seconds, 0 – 2</dd></div>
+            <div><dt>Default</dt><dd>0 (no smoothing)</dd></div>
+            <div><dt>Invalid value</dt><dd>→ 0 · above 2 → 2</dd></div>
+          </dl>
+          <ul>
+            <li><code>0</code> disables smoothing: the image is positioned immediately on every frame.</li>
+            <li>A positive value is the time the image needs to settle after scrolling stops. <code>0.15</code> feels responsive, <code>0.5</code> floaty, <code>1</code> heavy.</li>
+            <li>Plain numbers only: <code>"0.2"</code> is valid, <code>"0.2s"</code> and <code>"200ms"</code> are treated as invalid.</li>
+          </ul>
+          <p>
+            Motion is computed from timestamps, not frame counts, so the image moves identically on 60, 120 and
+            144&nbsp;Hz displays, and lands exactly on its target <em>delay</em> seconds after the last scroll movement.
+          </p>
+          <template data-snippet data-lang="html" data-title="Example">
+            <img src="/images/city.webp" alt="" class="deadparallax" data-delay="0.4">
+          </template>
+          <div class="doc-demo">
+            <figure>
+              <div class="frame"><img class="deadparallax" src="../src/site/assets/art/tile-grid-600.webp" width="600" height="450" alt="" loading="lazy" data-scale="1.5" /></div>
+              <figcaption>data-delay="0"</figcaption>
+            </figure>
+            <figure>
+              <div class="frame"><img class="deadparallax" src="../src/site/assets/art/tile-grid-600.webp" width="600" height="450" alt="" loading="lazy" data-scale="1.5" data-delay="0.8" /></div>
+              <figcaption>data-delay="0.8"</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 8 -->
+        <section class="doc-section" id="easing" aria-labelledby="h-easing">
+          <h2 id="h-easing">Easing — <code>data-easing</code></h2>
+          <p>Shapes the follow-through when <code>data-delay</code> is greater than 0. It has no effect when the delay is 0.</p>
+          <dl class="attr-meta">
+            <div><dt>Accepted</dt><dd>linear · ease · ease-in · ease-out · ease-in-out</dd></div>
+            <div><dt>Default</dt><dd>ease-out</dd></div>
+            <div><dt>Invalid value</dt><dd>→ ease-out</dd></div>
+          </dl>
+          <p>The curves are identical to the CSS timing functions of the same name:</p>
+          <div class="curves">
+            <figure class="curve" data-curve="linear"><figcaption>linear</figcaption></figure>
+            <figure class="curve" data-curve="ease"><figcaption>ease</figcaption></figure>
+            <figure class="curve" data-curve="ease-in"><figcaption>ease-in</figcaption></figure>
+            <figure class="curve curve--default" data-curve="ease-out"><figcaption>ease-out · default</figcaption></figure>
+            <figure class="curve" data-curve="ease-in-out"><figcaption>ease-in-out</figcaption></figure>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Value</th><th>Behaviour</th></tr></thead>
+              <tbody>
+                <tr><td>linear</td><td>Constant catch-up speed. Mechanical, very predictable.</td></tr>
+                <tr><td>ease</td><td>Quick start, long soft landing.</td></tr>
+                <tr><td>ease-in</td><td>Slow to react, then accelerates. Feels heavy.</td></tr>
+                <tr><td>ease-out</td><td>Reacts immediately, settles gently. The most natural default.</td></tr>
+                <tr><td>ease-in-out</td><td>Soft at both ends. Cinematic, best with longer delays.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Every scroll movement starts its own eased catch-up; the image follows the sum of them. This is why even
+            <code>ease-in</code> keeps moving smoothly during continuous scrolling instead of stalling.
+          </p>
+          <template data-snippet data-lang="html" data-title="Example">
+            <img src="/images/city.webp" alt="" class="deadparallax" data-delay="0.6" data-easing="ease-in-out">
+          </template>
+        </section>
+
+        <!-- 9 -->
+        <section class="doc-section" id="multiple" aria-labelledby="h-multiple">
+          <h2 id="h-multiple">Multiple parallax elements</h2>
+          <p>
+            Add the class to as many elements as you like, images and backgrounds mixed. Each keeps its own settings;
+            all of them share one animation loop, and only elements near the viewport are measured or updated.
+          </p>
+          <template data-snippet data-lang="html" data-title="A gallery with mixed settings">
+            <section class="hero deadparallax" data-scale="1.3" data-delay="0.2">
+              <h1>Gallery</h1>
+            </section>
+
+            <div class="grid">
+              <div class="frame"><img src="/images/a.webp" alt="" class="deadparallax"></div>
+              <div class="frame"><img src="/images/b.webp" alt="" class="deadparallax" data-orientation="horizontal"></div>
+              <div class="frame"><img src="/images/c.webp" alt="" class="deadparallax" data-scale="1.5" data-delay="0.4"></div>
+            </div>
+          </template>
+          <p>Nested parallax elements (a parallax image inside a parallax background) work, but are rarely a good idea visually.</p>
+        </section>
+
+        <!-- 10 -->
+        <section class="doc-section" id="performance" aria-labelledby="h-performance">
+          <h2 id="h-performance">Performance considerations</h2>
+          <p>The engine is built to do as little as possible, as rarely as possible:</p>
+          <ul>
+            <li><strong>One shared loop.</strong> A single <code>requestAnimationFrame</code> callback updates every element. It is requested only when something changed and stops as soon as all elements have settled — zero frames while idle.</li>
+            <li><strong>Cheap triggers.</strong> One passive, capturing <code>scroll</code> listener (it also sees nested scroll containers) only schedules a frame.</li>
+            <li><strong>Visibility culling.</strong> An <code>IntersectionObserver</code> limits work to elements within 25% of the viewport. <code>will-change: transform</code> is applied only to those elements and removed when they leave.</li>
+            <li><strong>No layout thrashing.</strong> Each frame measures all visible elements first, then writes all transforms. Only <code>transform</code> (<code>translate3d</code> + <code>scale</code>) is animated, which the compositor handles without layout or repaint.</li>
+            <li><strong>Cached configuration.</strong> Attributes are parsed once (and again only when they change); <code>getComputedStyle</code> is used at start-up and after viewport resizes, never per frame.</li>
+            <li><strong>Size invalidation.</strong> A <code>ResizeObserver</code> notices when images load or containers resize.</li>
+            <li><strong>Hidden tabs.</strong> Browsers pause animation frames in background tabs; timestamps make the motion resume correctly.</li>
+          </ul>
+          <h3>Tips for authors</h3>
+          <ul>
+            <li>Serve images at the size they are displayed (<code>srcset</code>/<code>sizes</code>), plus the extra from <code>data-scale</code>.</li>
+            <li>Prefer modest scales: a larger scale means a larger texture to composite.</li>
+            <li>Give containers a fixed size or aspect ratio to avoid layout shifts while images load.</li>
+          </ul>
+        </section>
+
+        <!-- 11 -->
+        <section class="doc-section" id="compatibility" aria-labelledby="h-compatibility">
+          <h2 id="h-compatibility">Browser compatibility</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Browser</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Chrome, Edge (desktop)</td><td>Supported — automated tests (Chromium).</td></tr>
+                <tr><td>Firefox</td><td>Supported — automated tests.</td></tr>
+                <tr><td>Safari (macOS) 14+</td><td>Supported — automated tests on WebKit, plus a manual checklist.</td></tr>
+                <tr><td>Safari on iOS 14+</td><td>Supported — automated mobile WebKit emulation, plus a manual checklist.</td></tr>
+                <tr><td>Chrome on Android</td><td>Supported — automated mobile Chromium emulation.</td></tr>
+                <tr><td>Internet Explorer</td><td>Not supported.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The library relies on <code>IntersectionObserver</code>, <code>ResizeObserver</code>,
+            <code>MutationObserver</code>, <code>requestAnimationFrame</code> and <code>matchMedia</code>. If any of
+            the first two is missing, it does nothing and the page stays static — it never breaks the page.
+          </p>
+          <div class="callout">
+            <strong>About Safari.</strong> Automated tests run on Playwright's WebKit build, which is close to — but not
+            the same as — every shipping Safari release. Momentum scrolling and the collapsing address bar on iOS are
+            checked manually on real devices.
+          </div>
+        </section>
+
+        <!-- 12 -->
+        <section class="doc-section" id="accessibility" aria-labelledby="h-accessibility">
+          <h2 id="h-accessibility">Accessibility and reduced motion</h2>
+          <ul>
+            <li>When the operating system asks for reduced motion (<code>prefers-reduced-motion: reduce</code>), DeadParallax applies <strong>no transform at all</strong>: images show at their natural size and backgrounds stay still. The preference is followed live, without reloading.</li>
+            <li>The injected background layer is <code>aria-hidden</code> and ignores the pointer; it never receives focus and never covers content.</li>
+            <li>Content is never moved — only images. Reading order and focus order are unchanged.</li>
+            <li>Give meaningful images a real <code>alt</code> text, and decorative ones <code>alt=""</code>, exactly as without the library.</li>
+            <li>Large scales with long delays can be uncomfortable for people with vestibular disorders even without the OS setting; keep effects moderate.</li>
+          </ul>
+          <template data-snippet data-lang="css" data-title="Optional: respect the setting in your own CSS too">
+            @media (prefers-reduced-motion: reduce) {
+              * { scroll-behavior: auto !important; }
+            }
+          </template>
+        </section>
+
+        <!-- 13 -->
+        <section class="doc-section" id="troubleshooting" aria-labelledby="h-troubleshooting">
+          <h2 id="h-troubleshooting">Troubleshooting</h2>
+
+          <h3>The enlarged image spills over the layout</h3>
+          <p>The container needs <code>overflow: hidden</code>. See <a href="#image">image integration</a>.</p>
+
+          <h3>Nothing moves</h3>
+          <ul>
+            <li>Check that the class is exactly <code>deadparallax</code> and the script URL loads (Network panel).</li>
+            <li>Check the OS reduced-motion setting — the library intentionally stays still when it is on.</li>
+            <li>Elements added to the page after it loaded are not animated. Render them in the initial HTML.</li>
+            <li>An element whose image fills its box exactly but has <code>data-scale</code> close to 1 has almost no room to move.</li>
+          </ul>
+
+          <h3>The image jumps or jitters</h3>
+          <p>
+            Remove any <code>transform</code>, <code>translate</code>, <code>scale</code> or <code>transition</code>
+            set on the <code>&lt;img&gt;</code> itself; the library writes the transform on every frame.
+          </p>
+
+          <h3>A background element looks different</h3>
+          <ul>
+            <li><code>background-attachment: fixed</code> is not supported.</li>
+            <li>The layer covers the element's padding box. With <code>background-origin: border-box</code> and transparent borders, the image no longer shows under the border.</li>
+            <li>If your CSS targets <code>:first-child</code> inside the element, remember the library inserts its layer as the first child.</li>
+          </ul>
+
+          <h3>A dropdown inside a background element is hidden behind later sections</h3>
+          <p>
+            Background hosts get <code>isolation: isolate</code>, which keeps children's <code>z-index</code> inside the
+            host. Give the host itself a <code>z-index</code> (with <code>position</code>) to lift it above its siblings.
+          </p>
+
+          <h3>The script runs twice</h3>
+          <p>Include the file once per page. Two copies would each create their own layer for background elements.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <div>
+          <a class="brand" href="../"><span class="brand__name">Dead<b>Parallax</b></span></a>
+          <p style="margin-top: var(--space-2)">Dependency-free parallax · MIT licence · Original artwork generated for this site.</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="../#demos">Demos</a>
+          <a href="../#playground">Playground</a>
+          <a href="../#install">Install</a>
+          <a href="./">Documentation</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

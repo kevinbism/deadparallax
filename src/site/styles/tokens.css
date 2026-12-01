@@ -1,0 +1,76 @@
+/* DeadParallax design tokens. The site is always dark. */
+:root {
+  color-scheme: dark;
+
+  /* Palette */
+  --color-bg: #0d0e11;
+  --color-surface: #15171c;
+  --color-surface-elevated: #1c1f25;
+  --color-border: #2b2e35;
+  --color-border-strong: #3b3f48;
+  --color-text: #f0ede9;
+  --color-text-muted: #96949a;
+  --color-text-faint: #6c6b71;
+  --color-accent: #913f49;
+  --color-accent-hover: #a64c56;
+  --color-accent-subtle: #321a20;
+  /* Accent tint with ≥ 4.5:1 contrast on the background, for small text. */
+  --color-accent-text: #c98189;
+  --color-success: #8fb39d;
+
+  /* Syntax */
+  --tok-tag: #c98189;
+  --tok-attr: #e0c9a6;
+  --tok-string: #9fb7a8;
+  --tok-comment: #6c6b71;
+  --tok-punct: #96949a;
+
+  /* Typography */
+  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.6rem, 1.3rem + 1.3vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.4rem);
+  --text-hero: clamp(2.4rem, 1.2rem + 5.2vw, 5.6rem);
+
+  /* Spacing (4 px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4rem, 3rem + 5vw, 8rem);
+
+  /* Layout */
+  --max-width: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-height: 64px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Depth: restrained soft shadows plus a comic-style hard offset shadow. */
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  --shadow-hard: 6px 6px 0 0 var(--color-accent-subtle);
+  --shadow-hard-hover: 8px 8px 0 0 var(--color-accent);
+
+  /* Halftone texture used for graphic accents. */
+  --halftone: radial-gradient(circle at center, rgb(240 237 233 / 0.07) 1.2px, transparent 1.6px);
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 180ms;
+}
