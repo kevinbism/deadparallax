@@ -99,6 +99,25 @@
   margin-left: auto;
 }
 
+/* Icon-only repository link; outside .nav so it stays visible when the menu collapses. */
+.header-github {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-left: calc(var(--space-2) - var(--space-5));
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition: color var(--duration), background-color var(--duration);
+}
+
+.header-github:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
 @media (max-width: 820px) {
   .site-header .nav-toggle {
     display: inline-flex;
@@ -748,34 +767,4 @@ input[type='range']::-moz-range-thumb {
 
 .site-footer a:hover {
   color: var(--color-text);
-}
-
-.site-footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
-  margin-top: var(--space-7);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--text-xs);
-}
-
-.site-footer__credits a {
-  color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-color: var(--color-accent);
-  text-underline-offset: 0.2em;
-}
-
-.site-footer__credits a:hover {
-  color: var(--color-accent-text);
-}
-
-.site-footer__repo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
 }
