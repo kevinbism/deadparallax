@@ -155,18 +155,28 @@ export const localizeHtml = (source: string, options: LocalizeOptions): string =
   let html = translateAttributes(translateContent(source, translate, used), translate, used);
 
   if (locale !== DEFAULT_LOCALE) {
-    if (!/<html lang="[^"]*"/.test(html)) throw new Error('Source page has no <html lang="…">');
-    html = rebaseAssetUrls(html.replace(/<html lang="[^"]*"/, `<html lang="${locale}"`));
+    const lang = /(<html\s+lang=")[^"]*"/;
+    if (!lang.test(html)) throw new Error('Source page has no <html lang="…">');
+    html = rebaseAssetUrls(html.replace(lang, (_match, prefix: string) => `${prefix}${locale}"`));
   }
 
   // Language select: mark the current option and point every option at its page.
-  html = html.replace(/<select[^>]*\sdata-lang-switch[\s\S]*?<\/select>/, (select) =>
-    select.replace(/<option value="([^"]*)"/g, (option, value: string) => {
+  // Attributes may be in any order and spread over several lines (formatters do that).
+  const select = /<select\b[^>]*\sdata-lang-switch[\s\S]*?<\/select>/;
+  if (!select.test(html)) throw new Error('Page has no <select data-lang-switch>');
+  html = html.replace(select, (markup) => {
+    const linked = new Set<string>();
+    const result = markup.replace(/<option\b([^>]*)>/g, (_option, attributes: string) => {
+      const value = /\svalue="([^"]*)"/.exec(attributes)?.[1] ?? '';
       if (!isLocale(value)) throw new Error(`Unknown locale option "${value}"`);
+      linked.add(value);
       const href = value === locale ? './' : relativeUrl(here, pageDir(page, value));
-      return `${option} data-href="${href}"${value === locale ? ' selected' : ''}`;
-    }),
-  );
+      return `<option${attributes} data-href="${href}"${value === locale ? ' selected' : ''}>`;
+    });
+    const missing = LOCALES.filter((other) => !linked.has(other));
+    if (missing.length) throw new Error(`Language select has no option for: ${missing.join(', ')}`);
+    return result;
+  });
 
   // Head: return visitors to the language they chose, before anything renders.
   const others = Object.fromEntries(
@@ -182,7 +192,7 @@ export const localizeHtml = (source: string, options: LocalizeOptions): string =
         `<link rel="alternate" hreflang="x-default" href="${siteUrl}/${pageDir(page, DEFAULT_LOCALE)}" />`,
       ]
     : [];
-  const charset = /<meta charset="[^"]*"\s*\/?>/;
+  const charset = /<meta\s+charset="[^"]*"\s*\/?>/;
   if (!charset.test(html)) throw new Error('Source page has no <meta charset>');
   return html.replace(charset, (meta) => [meta, redirect, ...links].join('\n    '));
 };

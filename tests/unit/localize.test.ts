@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { describePage, localizeHtml, rebaseAssetUrls, relativeUrl } from '../../src/site/i18n/localize.ts';
 
+const SELECT =
+  '<select class="select" data-lang-switch><option value="en">English</option><option value="it">Italiano</option></select>';
+
+/** A minimal page; every real page has the language select, so it is added unless the body has one. */
 const page = (body: string, head = '') =>
-  `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />${head}\n  </head>\n  <body>${body}</body>\n</html>`;
+  `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />${head}\n  </head>\n  <body>${
+    body.includes('data-lang-switch') ? body : body + SELECT
+  }</body>\n</html>`;
 
 const dict = {
   title: 'Titolo con <code>codice</code>',
@@ -85,6 +91,36 @@ describe('localizeHtml', () => {
     expect(html).toContain('<option value="it" data-href="./" selected>');
     expect(html).toContain('{"en":"../../docs/"}');
     expect(html).not.toContain('rel="canonical"');
+  });
+
+  it('finds options formatted over several lines, attributes in any order', () => {
+    const select = `<select
+            class="select"
+            data-lang-switch
+          >
+            <option
+              lang="en"
+              value="en"
+            >
+              English
+            </option>
+            <option
+              value="it"
+              lang="it"
+            >
+              Italiano
+            </option>
+          </select>`;
+    const html = localizeHtml(page(select), { locale: 'en', page: '', dict });
+    expect(html).toMatch(/<option\s+lang="en"\s+value="en"\s*data-href="\.\/" selected>/);
+    expect(html).toMatch(/<option\s+value="it"\s+lang="it"\s*data-href="\.\/it\/">/);
+  });
+
+  it('fails when the language select is missing or incomplete', () => {
+    const bare = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8" /></head><body></body></html>';
+    expect(() => localizeHtml(bare, { locale: 'en', page: '', dict })).toThrow(/no <select data-lang-switch>/);
+    const partial = '<select data-lang-switch><option value="en">English</option></select>';
+    expect(() => localizeHtml(page(partial), { locale: 'en', page: '', dict })).toThrow(/no option for: it/);
   });
 
   it('adds canonical and hreflang links when the production origin is known', () => {

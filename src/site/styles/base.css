@@ -7,8 +7,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-height) + var(--space-4));
   background: var(--color-bg);
+}
+
+/* The sticky header covers the top of the viewport, so anchor targets and
+   focused content must stop below it. This is a scroll-margin on the content,
+   not scroll-padding on <html>: scroll-padding also applies when a control
+   inside the header gets focus, and browsers then scroll the page to "uncover"
+   it (clicking the language select made the page jump). The scroll spy in
+   common.ts reads this value from the sections. */
+:where(main, main *, .site-footer *) {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
 }
 
 @media (prefers-reduced-motion: no-preference) {

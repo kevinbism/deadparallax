@@ -136,7 +136,7 @@ const setupScrollSpy = (): void => {
   const atBottom = (): boolean => Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 2;
 
   const measure = (): HTMLElement | null => {
-    // A section scrolled to by a link sits at `scroll-padding-top`; allow for rounding.
+    // A section scrolled to by a link sits at its `scroll-margin-top`; allow for rounding.
     const line = Math.max(paddingTop + 2, innerHeight * 0.35);
     const bottom = atBottom();
     let found: HTMLElement | null = null;
@@ -184,8 +184,9 @@ const setupScrollSpy = (): void => {
     settled = arrived(section, false);
     if (!settled) awaitSettle();
   };
+  // The offset below the sticky header is a scroll-margin on the content (see base.css).
   const readPadding = (): void => {
-    paddingTop = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    paddingTop = parseFloat(getComputedStyle(sections[0]!).scrollMarginTop) || 0;
   };
 
   document.addEventListener('click', (event) => {

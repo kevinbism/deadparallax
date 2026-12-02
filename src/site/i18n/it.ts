@@ -66,9 +66,6 @@ export const it: Dictionary = {
   'perf.lead': 'Le dimensioni qui sotto vengono misurate da <code>dist/deadparallax.min.js</code> a ogni build del sito.',
   'perf.minified': 'Minificato',
   'perf.minifiedNote': '{{dp:raw-bytes}} byte, un unico file auto-eseguibile.',
-  'perf.gzipped': 'Con gzip',
-  'perf.gzippedNote': '{{dp:gzip-bytes}} byte trasferiti in rete.',
-  'perf.brotliNote': '{{dp:brotli-bytes}} byte con brotli livello 11.',
   'perf.deps': 'Dipendenze a runtime',
   'perf.depsNote': 'Nessun import, nessun polyfill, nessuna variabile globale.',
   'perf.modes': 'Tipi di elemento',
@@ -115,7 +112,7 @@ export const it: Dictionary = {
 
   // Docs
   'docs.meta.title': 'Documentazione — DeadParallax',
-  'docs.meta.description': 'Come integrare DeadParallax: installazione, parallax su immagini e sfondi CSS, tutti gli data-attribute, prestazioni, compatibilità e accessibilità.',
+  'docs.meta.description': 'Come integrare DeadParallax: installazione, parallax su immagini e sfondi CSS, tutti i data-attribute, prestazioni, compatibilità e accessibilità.',
   'docs.nav.summary': 'In questa pagina',
   'docs.nav.label': 'Documentazione',
   'docs.nav.introduction': 'Introduzione',
