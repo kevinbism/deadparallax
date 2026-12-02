@@ -551,12 +551,16 @@
 
 .segmented label {
   position: relative;
+  cursor: pointer;
 }
 
+/* The invisible input covers the whole option, so it is what the pointer actually hovers. */
 .segmented input {
   position: absolute;
+  margin: 0;
   opacity: 0;
   inset: 0;
+  cursor: inherit;
 }
 
 .segmented span {
@@ -567,7 +571,6 @@
   font-size: var(--text-sm);
   font-weight: 600;
   text-align: center;
-  cursor: pointer;
   transition: background-color var(--duration), color var(--duration);
 }
 
