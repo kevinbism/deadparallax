@@ -23,7 +23,7 @@ Full documentation lives in the website (`docs/index.html`).
 
 ## Development
 
-Requires Node 20+ and pnpm.
+Requires Node 22.12+ and pnpm.
 
 ```bash
 pnpm install
@@ -52,6 +52,25 @@ scripts/      dev server, size report, artwork generator, static test server
 
 The site never contains a copy of the library: `vite.site.config.ts` serves/emits `dist/deadparallax.min.js`
 unchanged and fills every size figure from `dist/size.json`.
+
+### Languages
+
+The site is in English (`/`, `/docs/`) and Italian (`/it/`, `/it/docs/`). The English HTML is the only source:
+translatable elements carry `data-i18n="key"` (inner HTML) or `data-i18n-<attr>="key"` (an attribute, e.g.
+`data-i18n-alt`), and `src/site/i18n/it.ts` holds the Italian values. `it/index.html` and `it/docs/index.html` are
+stubs the build fills with the translated pages. The build fails on a missing or unused key, so when you change or add
+English text, update `it.ts` too. Strings produced by scripts live in `src/site/i18n/ui.ts`.
+
+The header language select stores the choice in `localStorage` (`deadparallax:lang`); an inline script in each page's
+`<head>` sends returning visitors to their language before anything renders. Without a stored choice, the requested
+page is shown, so English is the default.
+
+### Deploying (Vercel)
+
+`vercel.json` holds the whole setup: `pnpm build`, output `dist-site/`, trailing-slash redirects (the pages use
+relative links), long-lived caching for the hashed files in `/assets/`. Import the repository with the root as the
+project directory; nothing needs to be set in the dashboard. Canonical and `hreflang` links use the production domain
+Vercel exposes at build time (`VERCEL_PROJECT_PRODUCTION_URL`), or `SITE_URL` if set.
 
 ## Manual Safari / iOS checklist
 

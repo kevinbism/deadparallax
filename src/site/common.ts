@@ -1,3 +1,6 @@
+import { LANG_STORAGE_KEY } from './i18n/localize.ts';
+import { t } from './i18n/ui.ts';
+
 /** Copy text to the clipboard, falling back to a hidden textarea + execCommand. */
 export const copyText = async (text: string): Promise<boolean> => {
   try {
@@ -27,7 +30,7 @@ const flash = (button: HTMLElement, ok: boolean): void => {
   const label = button.dataset.label ?? button.textContent ?? 'Copy';
   button.dataset.label = label;
   button.dataset.state = ok ? 'copied' : 'failed';
-  button.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+  button.textContent = ok ? t('copied') : t('copyFailed');
   window.clearTimeout(resetTimers.get(button));
   resetTimers.set(
     button,
@@ -70,7 +73,7 @@ const setupNavigation = (): void => {
   if (!header || !toggle) return;
   const set = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Close' : 'Menu';
+    toggle.textContent = open ? t('close') : t('menu');
     header.toggleAttribute('data-open', open);
   };
   toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
@@ -212,6 +215,26 @@ const setupScrollSpy = (): void => {
   update();
 };
 
+/**
+ * Language select: remembers the choice (read back by the inline script the
+ * i18n build plugin puts in every page's <head>) and opens the same page, at
+ * the same section, in that language. Option URLs are filled in at build time.
+ */
+const setupLanguage = (): void => {
+  document.querySelectorAll<HTMLSelectElement>('[data-lang-switch]').forEach((select) => {
+    select.addEventListener('change', () => {
+      const href = select.selectedOptions[0]?.dataset.href;
+      if (!href) return;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, select.value);
+      } catch {
+        // Storage unavailable (private mode, blocked): still switch for this visit.
+      }
+      location.assign(href + location.hash);
+    });
+  });
+};
+
 /** Paint the filled part of WebKit range tracks (Firefox uses ::-moz-range-progress). */
 export const updateRangeFill = (input: HTMLInputElement): void => {
   const min = Number(input.min || 0);
@@ -221,6 +244,7 @@ export const updateRangeFill = (input: HTMLInputElement): void => {
 
 export const setupCommon = (): void => {
   setupNavigation();
+  setupLanguage();
   setupScrollSpy();
   setupCopyButtons();
   document.querySelectorAll<HTMLInputElement>('input[type="range"]').forEach((input) => {

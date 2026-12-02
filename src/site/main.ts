@@ -1,20 +1,23 @@
 import { setupCommon } from './common.ts';
+import { t } from './i18n/ui.ts';
 import { setupPlayground } from './playground.ts';
 
 /**
  * Shows the real production file in the code viewer. It is fetched from the
- * same URL as the <script> tag and the download link, so it can never drift
- * from what the page actually runs.
+ * URL of the page's own <script> tag (relative paths differ between /, /it/…),
+ * so it can never drift from what the page actually runs.
  */
 const setupViewer = async (): Promise<void> => {
   const viewer = document.querySelector<HTMLElement>('#viewer-code');
+  const script = document.querySelector<HTMLScriptElement>('script[src$="/deadparallax.min.js"]');
   if (!viewer) return;
   try {
-    const response = await fetch(new URL('./deadparallax.min.js', document.baseURI));
+    if (!script) throw new Error('library <script> not found');
+    const response = await fetch(script.src);
     if (!response.ok) throw new Error(String(response.status));
     viewer.textContent = await response.text();
   } catch {
-    viewer.textContent = '// Could not load deadparallax.min.js — use the download link above.';
+    viewer.textContent = t('viewerError');
   }
 };
 

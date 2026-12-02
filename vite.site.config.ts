@@ -1,12 +1,22 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { dedent, escapeHtml, highlight } from './src/site/highlight.ts';
+import { it } from './src/site/i18n/it.ts';
+import { describePage, localizeHtml, PAGES, type Locale } from './src/site/i18n/localize.ts';
+import { uiString } from './src/site/i18n/ui.ts';
 
 const root = import.meta.dirname;
 const LIBRARY = resolve(root, 'dist/deadparallax.min.js');
 const SIZE = resolve(root, 'dist/size.json');
 const FILE_NAME = 'deadparallax.min.js';
+/** English source of every page; the other locales are generated from these. */
+const SOURCES = PAGES.map((page) => resolve(root, page, 'index.html'));
+const PRODUCTION_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+/** Origin for canonical/hreflang links: `SITE_URL`, or the Vercel production domain at build time. */
+const SITE_URL = (process.env.SITE_URL ?? (PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : undefined))?.replace(/\/+$/, '');
+
+const pageOf = (filename: string) => describePage(relative(root, filename));
 
 interface Size {
   raw: number;
@@ -20,7 +30,8 @@ const readLibrary = (): Buffer => {
   return readFileSync(LIBRARY);
 };
 
-const formatKb = (bytes: number): string => (bytes / 1024).toFixed(2);
+const formatKb = (bytes: number, locale: Locale): string =>
+  new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }).format(bytes / 1024);
 
 /**
  * Wires the real library artifact into the website:
@@ -47,16 +58,17 @@ const libraryArtifact = (): Plugin => ({
   },
   transformIndexHtml: {
     order: 'pre',
-    handler(html) {
+    handler(html, ctx) {
+      const { locale } = pageOf(ctx.filename);
       const size = JSON.parse(readFileSync(SIZE, 'utf8')) as Size;
       const values: Record<string, string> = {
-        raw: formatKb(size.raw),
-        gzip: formatKb(size.gzip),
-        brotli: formatKb(size.brotli),
+        raw: formatKb(size.raw, locale),
+        gzip: formatKb(size.gzip, locale),
+        brotli: formatKb(size.brotli, locale),
         'raw-bytes': String(size.raw),
         'gzip-bytes': String(size.gzip),
         'brotli-bytes': String(size.brotli),
-        budget: formatKb(size.budgetGzip),
+        budget: formatKb(size.budgetGzip, locale),
         'budget-used': String(Math.round((size.gzip / size.budgetGzip) * 100)),
       };
       return html.replace(/\{\{dp:([a-z-]+)\}\}/g, (_match, key: string) => {
@@ -77,8 +89,9 @@ const snippets = (): Plugin => ({
   name: 'deadparallax-snippets',
   transformIndexHtml: {
     order: 'pre',
-    handler: (html) =>
-      html.replace(/<template data-snippet([^>]*)>([\s\S]*?)<\/template>/g, (_match, attributes: string, body: string) => {
+    handler: (html, ctx) => {
+      const copy = uiString(pageOf(ctx.filename).locale, 'copy');
+      return html.replace(/<template data-snippet([^>]*)>([\s\S]*?)<\/template>/g, (_match, attributes: string, body: string) => {
         const attr = (name: string) => new RegExp(`data-${name}="([^"]*)"`).exec(attributes)?.[1];
         const lang = attr('lang') ?? 'html';
         const title = attr('title') ?? lang.toUpperCase();
@@ -86,17 +99,52 @@ const snippets = (): Plugin => ({
         return (
           `<figure class="code"${id ? ` id="${id}"` : ''}>` +
           `<figcaption class="code__head"><span class="code__title">${escapeHtml(title)}</span>` +
-          `<button type="button" class="copy-btn" data-copy>Copy</button></figcaption>` +
+          `<button type="button" class="copy-btn" data-copy>${copy}</button></figcaption>` +
           `<pre class="code__body"><code class="lang-${lang}">${highlight(dedent(body), lang)}</code></pre></figure>`
         );
-      }),
+      });
+    },
   },
 });
+
+/**
+ * Localised pages. The English HTML is the source: `it/index.html` and
+ * `it/docs/index.html` are stubs whose content is replaced by their English
+ * page translated with `src/site/i18n/it.ts` (see src/site/i18n/localize.ts).
+ * Runs first, so translated snippet titles and `{{dp:…}}` tokens are handled
+ * by the plugins after it.
+ */
+const i18n = (): Plugin => {
+  const used = new Set<string>();
+  return {
+    name: 'deadparallax-i18n',
+    configureServer(server) {
+      // A change to an English page also changes its translated copies.
+      server.watcher.add(SOURCES);
+      server.watcher.on('change', (file) => {
+        if (SOURCES.includes(resolve(file))) server.ws.send({ type: 'full-reload' });
+      });
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const { locale, page } = pageOf(ctx.filename);
+        const source = locale === 'en' ? html : readFileSync(resolve(root, page, 'index.html'), 'utf8');
+        return localizeHtml(source, { locale, page, dict: it, usedKeys: used, siteUrl: SITE_URL });
+      },
+    },
+    buildEnd(error) {
+      if (error) return;
+      const unused = Object.keys(it).filter((key) => !used.has(key));
+      if (unused.length) this.error(`Unused translations in src/site/i18n/it.ts: ${unused.join(', ')}`);
+    },
+  };
+};
 
 export default defineConfig({
   root,
   base: './',
-  plugins: [snippets(), libraryArtifact()],
+  plugins: [i18n(), snippets(), libraryArtifact()],
   build: {
     outDir: 'dist-site',
     emptyOutDir: true,
@@ -105,6 +153,8 @@ export default defineConfig({
       input: {
         main: resolve(root, 'index.html'),
         docs: resolve(root, 'docs/index.html'),
+        it: resolve(root, 'it/index.html'),
+        itDocs: resolve(root, 'it/docs/index.html'),
       },
     },
   },

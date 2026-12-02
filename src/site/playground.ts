@@ -1,4 +1,5 @@
 import { highlightHtml } from './highlight.ts';
+import { t } from './i18n/ui.ts';
 
 /**
  * The playground never talks to the library through JavaScript: the controls
@@ -52,9 +53,7 @@ export const setupPlayground = (): void => {
     target.setAttribute('data-easing', easing.value);
     scaleOut.value = `${scaleValue}×`;
     delayOut.value = `${delayValue} s`;
-    easingHint.textContent = Number(delayValue) > 0
-      ? 'Shapes the follow-through while the image catches up.'
-      : 'Only has an effect when delay is greater than 0.';
+    easingHint.textContent = t(Number(delayValue) > 0 ? 'easingActive' : 'easingIdle');
     render();
   };
 

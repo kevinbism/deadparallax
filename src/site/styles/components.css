@@ -145,6 +145,13 @@
   .nav .btn {
     margin-top: var(--space-3);
   }
+
+  .nav .lang-switch {
+    width: 100%;
+    min-height: 42px;
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-base);
+  }
 }
 
 /* ───────── Buttons ───────── */
@@ -635,6 +642,21 @@ input[type='range']::-moz-range-thumb {
   font: 500 var(--text-sm) / 1 var(--font-mono);
   -webkit-appearance: none;
   appearance: none;
+}
+
+.select--sm {
+  width: auto;
+  min-height: 34px;
+  padding-left: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+/* Language switch in the header: language names, not code. */
+.lang-switch {
+  margin-left: var(--space-2);
+  font-family: inherit;
 }
 
 /* ───────── Callouts & tables ───────── */

@@ -1,6 +1,7 @@
 import type { EasingName } from '../engine/config.ts';
 import { EASINGS } from '../engine/easing.ts';
 import { setupCommon } from './common.ts';
+import { t } from './i18n/ui.ts';
 
 /** Sidebar: always expanded on wide screens, a collapsible menu on narrow ones. */
 const setupSidebar = (): void => {
@@ -33,7 +34,7 @@ const drawCurves = (): void => {
     }
     figure.insertAdjacentHTML(
       'afterbegin',
-      `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${figure.dataset.curve} curve">
+      `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${t('curve', { name: figure.dataset.curve ?? '' })}">
         <rect x="${pad}" y="${pad}" width="${size - pad * 2}" height="${size - pad * 2}" fill="none" stroke="var(--color-border)" stroke-dasharray="2 3"/>
         <path d="${path}" fill="none" stroke="var(--color-accent-hover)" stroke-width="2.5" stroke-linecap="round"/>
       </svg>`,
