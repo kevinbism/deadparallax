@@ -61,7 +61,7 @@ translatable elements carry `data-i18n="key"` (inner HTML) or `data-i18n-<attr>=
 stubs the build fills with the translated pages. The build fails on a missing or unused key, so when you change or add
 English text, update `it.ts` too. Strings produced by scripts live in `src/site/i18n/ui.ts`.
 
-The header language select stores the choice in `localStorage` (`deadparallax:lang`); an inline script in each page's
+The header language switch (a button and a menu of links, not a native `<select>`, whose popup browsers close on scroll) stores the choice in `localStorage` (`deadparallax:lang`); an inline script in each page's
 `<head>` sends returning visitors to their language before anything renders. Without a stored choice, the requested
 page is shown, so English is the default.
 

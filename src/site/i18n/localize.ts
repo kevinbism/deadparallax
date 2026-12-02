@@ -160,21 +160,27 @@ export const localizeHtml = (source: string, options: LocalizeOptions): string =
     html = rebaseAssetUrls(html.replace(lang, (_match, prefix: string) => `${prefix}${locale}"`));
   }
 
-  // Language select: mark the current option and point every option at its page.
+  // Language switch (a button and a menu of links, from `data-lang-switch` to the
+  // menu's `</ul>`): point every `data-lang-link` at its page, mark the current one
+  // and show its name in the `data-lang-current` element of the button.
   // Attributes may be in any order and spread over several lines (formatters do that).
-  const select = /<select\b[^>]*\sdata-lang-switch[\s\S]*?<\/select>/;
-  if (!select.test(html)) throw new Error('Page has no <select data-lang-switch>');
-  html = html.replace(select, (markup) => {
-    const linked = new Set<string>();
-    const result = markup.replace(/<option\b([^>]*)>/g, (_option, attributes: string) => {
-      const value = /\svalue="([^"]*)"/.exec(attributes)?.[1] ?? '';
-      if (!isLocale(value)) throw new Error(`Unknown locale option "${value}"`);
-      linked.add(value);
+  const languageSwitch = /<[a-zA-Z][\w-]*\b[^>]*\sdata-lang-switch\b[\s\S]*?<\/ul>/;
+  if (!languageSwitch.test(html)) throw new Error('Page has no data-lang-switch menu');
+  html = html.replace(languageSwitch, (markup) => {
+    const names = new Map<Locale, string>();
+    let result = markup.replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/g, (link, attributes: string, text: string) => {
+      const value = /\sdata-lang-link="([^"]*)"/.exec(attributes)?.[1];
+      if (value === undefined) return link;
+      if (!isLocale(value)) throw new Error(`Unknown locale link "${value}"`);
+      names.set(value, text.trim());
       const href = value === locale ? './' : relativeUrl(here, pageDir(page, value));
-      return `<option${attributes} data-href="${href}"${value === locale ? ' selected' : ''}>`;
+      return `<a${attributes} href="${href}"${value === locale ? ' aria-current="page"' : ''}>${text}</a>`;
     });
-    const missing = LOCALES.filter((other) => !linked.has(other));
-    if (missing.length) throw new Error(`Language select has no option for: ${missing.join(', ')}`);
+    const missing = LOCALES.filter((other) => !names.has(other));
+    if (missing.length) throw new Error(`Language switch has no link for: ${missing.join(', ')}`);
+    const current = /(<([a-zA-Z][\w-]*)\b[^>]*\sdata-lang-current\b[^>]*>)[\s\S]*?(<\/\2>)/;
+    if (!current.test(result)) throw new Error('Language switch has no data-lang-current element');
+    result = result.replace(current, (_match, open: string, _name: string, close: string) => `${open}${names.get(locale)}${close}`);
     return result;
   });
 

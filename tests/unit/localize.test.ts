@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { describePage, localizeHtml, rebaseAssetUrls, relativeUrl } from '../../src/site/i18n/localize.ts';
 
-const SELECT =
-  '<select class="select" data-lang-switch><option value="en">English</option><option value="it">Italiano</option></select>';
+const SWITCH =
+  '<div data-lang-switch><button aria-expanded="false"><span data-lang-current>English</span></button>' +
+  '<ul hidden><li><a data-lang-link="en" lang="en">English</a></li><li><a data-lang-link="it" lang="it">Italiano</a></li></ul></div>';
 
-/** A minimal page; every real page has the language select, so it is added unless the body has one. */
+/** A minimal page; every real page has the language switch, so it is added unless the body has one. */
 const page = (body: string, head = '') =>
   `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />${head}\n  </head>\n  <body>${
-    body.includes('data-lang-switch') ? body : body + SELECT
+    body.includes('data-lang-switch') ? body : body + SWITCH
   }</body>\n</html>`;
 
 const dict = {
@@ -83,44 +84,52 @@ describe('localizeHtml', () => {
     expect([...used].sort()).toEqual(['alt', 'label', 'title']);
   });
 
-  it('sets the language, the select state and the redirect map', () => {
-    const select = '<select class="select" data-lang-switch><option value="en">English</option><option value="it">Italiano</option></select>';
-    const html = localizeHtml(page(select), { locale: 'it', page: 'docs/', dict });
+  it('sets the language, the switch links, the current language and the redirect map', () => {
+    const html = localizeHtml(page(''), { locale: 'it', page: 'docs/', dict });
     expect(html).toContain('<html lang="it">');
-    expect(html).toContain('<option value="en" data-href="../../docs/">');
-    expect(html).toContain('<option value="it" data-href="./" selected>');
+    expect(html).toContain('<a data-lang-link="en" lang="en" href="../../docs/">English</a>');
+    expect(html).toContain('<a data-lang-link="it" lang="it" href="./" aria-current="page">Italiano</a>');
+    expect(html).toContain('<span data-lang-current>Italiano</span>');
     expect(html).toContain('{"en":"../../docs/"}');
     expect(html).not.toContain('rel="canonical"');
   });
 
-  it('finds options formatted over several lines, attributes in any order', () => {
-    const select = `<select
-            class="select"
+  it('finds links formatted over several lines, attributes in any order', () => {
+    const markup = `<div
+            class="lang-switch"
             data-lang-switch
           >
-            <option
-              lang="en"
-              value="en"
-            >
-              English
-            </option>
-            <option
-              value="it"
-              lang="it"
-            >
-              Italiano
-            </option>
-          </select>`;
-    const html = localizeHtml(page(select), { locale: 'en', page: '', dict });
-    expect(html).toMatch(/<option\s+lang="en"\s+value="en"\s*data-href="\.\/" selected>/);
-    expect(html).toMatch(/<option\s+value="it"\s+lang="it"\s*data-href="\.\/it\/">/);
+            <button type="button">
+              <span
+                data-lang-current
+              >English</span>
+            </button>
+            <ul hidden>
+              <li><a
+                lang="en"
+                data-lang-link="en"
+              >
+                English
+              </a></li>
+              <li><a data-lang-link="it"
+                lang="it">Italiano</a></li>
+            </ul>
+          </div>`;
+    const html = localizeHtml(page(markup), { locale: 'it', page: '', dict });
+    expect(html).toMatch(/<a\s+lang="en"\s+data-lang-link="en"\s*href="\.\.\/">\s+English\s+<\/a>/);
+    expect(html).toMatch(/<a data-lang-link="it"\s+lang="it" href="\.\/" aria-current="page">Italiano<\/a>/);
+    expect(html).toMatch(/data-lang-current\s+>Italiano<\/span>/);
   });
 
-  it('fails when the language select is missing or incomplete', () => {
+  it('fails when the language switch is missing or incomplete', () => {
     const bare = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8" /></head><body></body></html>';
-    expect(() => localizeHtml(bare, { locale: 'en', page: '', dict })).toThrow(/no <select data-lang-switch>/);
-    const partial = '<select data-lang-switch><option value="en">English</option></select>';
-    expect(() => localizeHtml(page(partial), { locale: 'en', page: '', dict })).toThrow(/no option for: it/);
+    expect(() => localizeHtml(bare, { locale: 'en', page: '', dict })).toThrow(/no data-lang-switch menu/);
+    const partial = '<div data-lang-switch><span data-lang-current></span><ul><li><a data-lang-link="en">English</a></li></ul></div>';
+    expect(() => localizeHtml(page(partial), { locale: 'en', page: '', dict })).toThrow(/no link for: it/);
+    const unknown = SWITCH.replace('data-lang-link="it"', 'data-lang-link="fr"');
+    expect(() => localizeHtml(page(unknown), { locale: 'en', page: '', dict })).toThrow(/Unknown locale link "fr"/);
+    const nameless = SWITCH.replace(' data-lang-current', '');
+    expect(() => localizeHtml(page(nameless), { locale: 'en', page: '', dict })).toThrow(/no data-lang-current/);
   });
 
   it('adds canonical and hreflang links when the production origin is known', () => {

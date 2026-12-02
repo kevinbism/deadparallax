@@ -217,22 +217,82 @@ const setupScrollSpy = (): void => {
 };
 
 /**
- * Language select: remembers the choice (read back by the inline script the
- * i18n build plugin puts in every page's <head>) and opens the same page, at
- * the same section, in that language. Option URLs are filled in at build time.
+ * Language switch: a disclosure button and a menu of links (URLs and the current
+ * language are filled in at build time). Not a native <select>: browsers close
+ * its popup on any page scroll, so it opened and closed at once when clicked
+ * while a (smooth/inertial) scroll was still running. This menu lives in the
+ * sticky header and ignores scrolling.
+ *
+ * Choosing a language remembers it (read back by the inline script the i18n
+ * build plugin puts in every page's <head>) and opens the same page, at the same
+ * section, in that language.
  */
 const setupLanguage = (): void => {
-  document.querySelectorAll<HTMLSelectElement>('[data-lang-switch]').forEach((select) => {
-    select.addEventListener('change', () => {
-      const href = select.selectedOptions[0]?.dataset.href;
-      if (!href) return;
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, select.value);
-      } catch {
-        // Storage unavailable (private mode, blocked): still switch for this visit.
-      }
-      location.assign(href + location.hash);
+  document.querySelectorAll<HTMLElement>('[data-lang-switch]').forEach((root) => {
+    const button = root.querySelector<HTMLButtonElement>('button[aria-expanded]');
+    const menu = root.querySelector<HTMLElement>('ul');
+    if (!button || !menu) return;
+    const links = [...menu.querySelectorAll<HTMLAnchorElement>('a[data-lang-link]')];
+    const isOpen = (): boolean => button.getAttribute('aria-expanded') === 'true';
+    const set = (open: boolean): void => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    };
+    const focusLink = (index: number): void => {
+      links[(index + links.length) % links.length]?.focus();
+    };
+    const currentIndex = (): number => Math.max(0, links.findIndex((link) => link.hasAttribute('aria-current')));
+
+    button.addEventListener('click', () => set(!isOpen()));
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      set(true);
+      focusLink(event.key === 'ArrowDown' ? currentIndex() : links.length - 1);
     });
+    menu.addEventListener('keydown', (event) => {
+      const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+      const moves: Record<string, number> = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: links.length - 1 };
+      const target = moves[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      focusLink(target);
+    });
+    root.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      // Close only this menu, not the mobile navigation around it.
+      event.stopPropagation();
+      set(false);
+      button.focus();
+    });
+    // Outside clicks close it; so does focus moving elsewhere on the page. A null
+    // relatedTarget is ignored: Safari does not focus links on click, so focus
+    // leaves the button "to nowhere" right before a click on a menu link.
+    document.addEventListener('pointerdown', (event) => {
+      if (isOpen() && !root.contains(event.target as Node)) set(false);
+    });
+    root.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (next && !root.contains(next)) set(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') set(false);
+    });
+
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, link.dataset.langLink ?? '');
+        } catch {
+          // Storage unavailable (private mode, blocked): still switch for this visit.
+        }
+        set(false);
+        if (link.hasAttribute('aria-current')) button.focus();
+        else location.assign(link.getAttribute('href') + location.hash);
+      });
+    }
   });
 };
 

@@ -59,10 +59,16 @@
           <a href="#playground">Playground</a>
           <a data-i18n="nav.install" href="#install">Install</a>
           <a data-i18n="nav.docs" href="./docs/">Docs</a>
-          <select class="select select--sm lang-switch" aria-label="Language" data-i18n-aria-label="common.language" data-lang-switch>
-            <option value="en" lang="en">English</option>
-            <option value="it" lang="it">Italiano</option>
-          </select>
+          <div class="lang-switch" data-lang-switch>
+            <button class="select select--sm lang-switch__button" type="button" aria-expanded="false" aria-controls="lang-menu">
+              <span data-i18n="common.language" class="visually-hidden">Language</span>
+              <span data-lang-current>English</span>
+            </button>
+            <ul class="lang-switch__menu" id="lang-menu" hidden>
+              <li><a data-lang-link="en" lang="en" hreflang="en">English</a></li>
+              <li><a data-lang-link="it" lang="it" hreflang="it">Italiano</a></li>
+            </ul>
+          </div>
           <a data-i18n="nav.download" class="btn btn--primary btn--sm" href="./deadparallax.min.js" download>Download</a>
         </nav>
         <a
