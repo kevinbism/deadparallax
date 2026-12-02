@@ -2,34 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="meta.title">DeadParallax — parallax that weighs almost nothing</title>
     <meta
       data-i18n-content="meta.description"
       name="description"
       content="DeadParallax is a dependency-free parallax library: one script tag, one class, four data attributes. {{dp:gzip}} KB gzipped."
     />
-    <meta
-      name="theme-color"
-      content="#0D0E11"
-    />
-    <meta
-      name="color-scheme"
-      content="dark"
-    />
-    <link
-      rel="icon"
-      href="/favicon.svg"
-      type="image/svg+xml"
-    />
+    <meta name="theme-color" content="#0D0E11" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- Linked (not imported from JS) so it is render-blocking in dev too: no unstyled flash. -->
-    <link
-      rel="stylesheet"
-      href="./src/site/styles/site.css"
-    />
+    <link rel="stylesheet" href="./src/site/styles/site.css" />
     <!-- The hero background is the LCP element: fetch it in parallel with the CSS, at high priority. -->
     <link
       rel="preload"
@@ -47,259 +31,89 @@
       media="(max-aspect-ratio: 2/3)"
       fetchpriority="high"
     />
-    <script
-      type="module"
-      src="./src/site/main.ts"
-    ></script>
+    <script type="module" src="./src/site/main.ts"></script>
     <!-- The real, built library — the same file offered for download below. -->
-    <script
-      src="./deadparallax.min.js"
-      defer
-    ></script>
+    <script src="./deadparallax.min.js" defer></script>
   </head>
   <body>
-    <a
-      data-i18n="common.skip"
-      class="skip-link"
-      href="#main"
-      >Skip to content</a
-    >
+    <a data-i18n="common.skip" class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a
-          data-i18n-aria-label="common.home"
-          class="brand"
-          href="./"
-          aria-label="DeadParallax home"
-        >
-          <svg
-            class="brand__mark"
-            width="30"
-            height="30"
-            viewBox="0 0 32 32"
-            aria-hidden="true"
-          >
-            <rect
-              width="32"
-              height="32"
-              rx="8"
-              fill="#913F49"
-            />
-            <rect
-              x="6"
-              y="9"
-              width="14"
-              height="14"
-              rx="2"
-              fill="#0D0E11"
-            />
-            <rect
-              x="12"
-              y="13"
-              width="14"
-              height="10"
-              rx="2"
-              fill="#F0EDE9"
-            />
-            <path
-              d="M8 27 26 5"
-              stroke="#0D0E11"
-              stroke-width="2.4"
-              stroke-linecap="round"
-            />
+        <a data-i18n-aria-label="common.home" class="brand" href="./" aria-label="DeadParallax home">
+          <svg class="brand__mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#913F49" />
+            <rect x="6" y="9" width="14" height="14" rx="2" fill="#0D0E11" />
+            <rect x="12" y="13" width="14" height="10" rx="2" fill="#F0EDE9" />
+            <path d="M8 27 26 5" stroke="#0D0E11" stroke-width="2.4" stroke-linecap="round" />
           </svg>
           <span class="brand__name">Dead<b>Parallax</b></span>
         </a>
-        <button
-          data-i18n="common.menu"
-          class="btn btn--ghost btn--sm nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-        >
-          Menu
-        </button>
-        <nav
-          data-i18n-aria-label="common.navMain"
-          class="nav"
-          id="site-nav"
-          aria-label="Main"
-        >
-          <a
-            data-i18n="nav.demos"
-            href="#demos"
-            >Demos</a
-          >
-          <a
-            data-i18n="nav.performance"
-            href="#performance"
-            >Performance</a
-          >
+        <button data-i18n="common.menu" class="btn btn--ghost btn--sm nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav data-i18n-aria-label="common.navMain" class="nav" id="site-nav" aria-label="Main">
+          <a data-i18n="nav.demos" href="#demos">Demos</a>
+          <a data-i18n="nav.performance" href="#performance">Performance</a>
           <a href="#playground">Playground</a>
-          <a
-            data-i18n="nav.install"
-            href="#install"
-            >Install</a
-          >
-          <a
-            data-i18n="nav.docs"
-            href="./docs/"
-            >Docs</a
-          >
-          <select
-            class="select select--sm lang-switch"
-            aria-label="Language"
-            data-i18n-aria-label="common.language"
-            data-lang-switch
-          >
-            <option
-              value="en"
-              lang="en"
-            >
-              English
-            </option>
-            <option
-              value="it"
-              lang="it"
-            >
-              Italiano
-            </option>
+          <a data-i18n="nav.install" href="#install">Install</a>
+          <a data-i18n="nav.docs" href="./docs/">Docs</a>
+          <select class="select select--sm lang-switch" aria-label="Language" data-i18n-aria-label="common.language" data-lang-switch>
+            <option value="en" lang="en">English</option>
+            <option value="it" lang="it">Italiano</option>
           </select>
-          <a
-            data-i18n="nav.download"
-            class="btn btn--primary btn--sm"
-            href="./deadparallax.min.js"
-            download
-            >Download</a
-          >
+          <a data-i18n="nav.download" class="btn btn--primary btn--sm" href="./deadparallax.min.js" download>Download</a>
         </nav>
       </div>
     </header>
 
-    <main id="main">
-      <!-- Hero: itself a CSS-background parallax element. -->
-      <section
-        class="hero deadparallax"
-        data-scale="1.25"
-        data-delay="0.2"
-        data-easing="ease-out"
-        aria-labelledby="hero-title"
-      >
-        <div class="wrap hero__inner">
-          <div class="hero__copy">
-            <p class="badge badge--accent">
-              <span
-                class="badge__dot"
-                aria-hidden="true"
-              ></span>
-              <span data-i18n="hero.badge"><strong>{{dp:raw}} KB</strong> minified · zero dependencies</span>
-            </p>
-            <h1
-              data-i18n="hero.title"
-              class="hero__title"
-              id="hero-title"
-            >
-              Parallax that weighs <span class="hero__accent">almost nothing.</span>
-            </h1>
-            <p
-              data-i18n="hero.lead"
-              class="hero__lead"
-            >
-              One script tag, one class, four data attributes. DeadParallax moves images and CSS backgrounds on a single shared animation loop — and does no work at all while
-              nothing moves.
-            </p>
-            <div class="hero__actions">
-              <a
-                data-i18n="hero.ctaDemos"
-                class="btn btn--primary"
-                href="#demos"
-                >Explore the demos</a
-              >
-              <a
-                data-i18n="hero.ctaDocs"
-                class="btn"
-                href="./docs/"
-                >Read the docs</a
-              >
-            </div>
-          </div>
-          <div class="hero__code">
-            <template
-              data-i18n-data-title="hero.snippetTitle"
-              data-snippet
-              data-lang="html"
-              data-title="That's the whole API"
-            >
-              <script
-                src="/deadparallax.min.js"
-                defer
-              ></script>
-
-              <div class="frame">
-                <img
-                  src="/images/city.webp"
-                  alt=""
-                  class="deadparallax"
-                  data-orientation="vertical"
-                  data-scale="1.25"
-                  data-delay="0.15"
-                  data-easing="ease-out"
-                />
-              </div>
-            </template>
+    <!-- Hero: itself a CSS-background parallax element. -->
+    <section class="hero deadparallax" data-scale="1.25" data-delay="0.2" data-easing="ease-out" aria-labelledby="hero-title">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="badge badge--accent">
+            <span class="badge__dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge"><strong>{{dp:raw}} KB</strong> minified · zero dependencies</span>
+          </p>
+          <h1 data-i18n="hero.title" class="hero__title" id="hero-title">Parallax that weighs <span class="hero__accent">almost nothing.</span></h1>
+          <p data-i18n="hero.lead" class="hero__lead">
+            One script tag, one class, four data attributes. DeadParallax moves images and CSS backgrounds on a single shared animation loop — and does no work at all while nothing
+            moves.
+          </p>
+          <div class="hero__actions">
+            <a data-i18n="hero.ctaDemos" class="btn btn--primary" href="#demos">Explore the demos</a>
+            <a data-i18n="hero.ctaDocs" class="btn" href="./docs/">Read the docs</a>
           </div>
         </div>
-      </section>
+        <div class="hero__code">
+          <template data-i18n-data-title="hero.snippetTitle" data-snippet data-lang="html" data-title="That's the whole API">
+            <script src="/deadparallax.min.js" defer></script>
 
+            <div class="frame">
+              <img src="/images/city.webp" alt="image" class="deadparallax" data-orientation="vertical" data-scale="1.25" data-delay="0.15" data-easing="ease-out" />
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <main id="main">
       <!-- Demos -->
-      <section
-        class="section demos"
-        id="demos"
-        aria-labelledby="demos-title"
-      >
+      <section class="section demos" id="demos" aria-labelledby="demos-title">
         <div class="wrap">
           <header class="section-head">
-            <p
-              data-i18n="nav.demos"
-              class="eyebrow"
-            >
-              Demos
-            </p>
-            <h2
-              data-i18n="demos.title"
-              id="demos-title"
-            >
-              Five ways to move a picture.
-            </h2>
-            <p
-              data-i18n="demos.lead"
-              class="lead"
-            >
-              Every effect on this page is the production file reading plain HTML attributes. Scroll slowly.
-            </p>
+            <p data-i18n="nav.demos" class="eyebrow">Demos</p>
+            <h2 data-i18n="demos.title" id="demos-title">Five ways to move a picture.</h2>
+            <p data-i18n="demos.lead" class="lead">Every effect on this page is the production file reading plain HTML attributes. Scroll slowly.</p>
           </header>
 
           <article class="demo">
             <div class="demo__text">
-              <span
-                class="demo__num"
-                aria-hidden="true"
-                >01</span
-              >
+              <span class="demo__num" aria-hidden="true">01</span>
               <h3 data-i18n="demos.vertical.title">Vertical image</h3>
-              <p
-                data-i18n="demos.vertical.text"
-                class="muted"
-              >
+              <p data-i18n="demos.vertical.text" class="muted">
                 The default. The image is enlarged inside a clipping frame and travels along the Y axis against the scroll: scroll down and it rises inside its frame, so it appears
                 to move faster than the content around it.
               </p>
-              <ul
-                data-i18n-aria-label="common.attrsUsed"
-                class="chips"
-                aria-label="Attributes used"
-              >
+              <ul data-i18n-aria-label="common.attrsUsed" class="chips" aria-label="Attributes used">
                 <li class="chip"><b>data-scale</b>="1.3"</li>
               </ul>
             </div>
@@ -323,23 +137,12 @@
 
           <article class="demo demo--reverse">
             <div class="demo__text">
-              <span
-                class="demo__num"
-                aria-hidden="true"
-                >02</span
-              >
+              <span class="demo__num" aria-hidden="true">02</span>
               <h3 data-i18n="demos.horizontal.title">Horizontal image</h3>
-              <p
-                data-i18n="demos.horizontal.text"
-                class="muted"
-              >
+              <p data-i18n="demos.horizontal.text" class="muted">
                 Same vertical page scroll, different axis: the image slides sideways. The page itself never scrolls horizontally.
               </p>
-              <ul
-                data-i18n-aria-label="common.attrsUsed"
-                class="chips"
-                aria-label="Attributes used"
-              >
+              <ul data-i18n-aria-label="common.attrsUsed" class="chips" aria-label="Attributes used">
                 <li class="chip"><b>data-orientation</b>="horizontal"</li>
                 <li class="chip"><b>data-scale</b>="1.35"</li>
                 <li class="chip"><b>data-delay</b>="0.1"</li>
@@ -366,74 +169,31 @@
         </div>
       </section>
 
-      <section
-        class="bg-demo deadparallax"
-        data-scale="1.3"
-        data-delay="0.25"
-        data-easing="ease-in-out"
-        aria-labelledby="bg-title"
-      >
+      <section class="bg-demo deadparallax" data-scale="1.3" data-delay="0.25" data-easing="ease-in-out" aria-labelledby="bg-title">
         <div class="wrap">
           <div class="card bg-demo__card">
-            <span
-              data-i18n="demos.bg.tag"
-              class="tag"
-              >03 · CSS background</span
-            >
-            <h3
-              data-i18n="demos.bg.title"
-              id="bg-title"
-            >
-              Only the background moves.
-            </h3>
-            <p
-              data-i18n="demos.bg.text"
-              class="muted"
-            >
+            <span data-i18n="demos.bg.tag" class="tag">03 · CSS background</span>
+            <h3 data-i18n="demos.bg.title" id="bg-title">Only the background moves.</h3>
+            <p data-i18n="demos.bg.text" class="muted">
               This section is a plain <code>div</code> with a CSS <code>background-image</code>. DeadParallax moves the image on its own GPU layer behind the content — this card,
               the text and the button stay exactly where the layout put them. Portrait screens get a different image through a media query, and the layer follows.
             </p>
-            <ul
-              data-i18n-aria-label="common.attrsUsed"
-              class="chips"
-              aria-label="Attributes used"
-            >
+            <ul data-i18n-aria-label="common.attrsUsed" class="chips" aria-label="Attributes used">
               <li class="chip"><b>data-scale</b>="1.3"</li>
               <li class="chip"><b>data-delay</b>="0.25"</li>
               <li class="chip"><b>data-easing</b>="ease-in-out"</li>
             </ul>
-            <a
-              data-i18n="demos.bg.link"
-              class="btn btn--sm"
-              href="./docs/#background"
-              >How background mode works</a
-            >
+            <a data-i18n="demos.bg.link" class="btn btn--sm" href="./docs/#background">How background mode works</a>
           </div>
         </div>
       </section>
 
-      <section
-        class="section"
-        aria-labelledby="multi-title"
-      >
+      <section class="section" aria-labelledby="multi-title">
         <div class="wrap">
           <div class="subsection">
-            <p
-              data-i18n="demos.multi.eyebrow"
-              class="eyebrow"
-            >
-              04 · Multiple elements
-            </p>
-            <h2
-              data-i18n="demos.multi.title"
-              id="multi-title"
-            >
-              Six elements, one loop.
-            </h2>
-            <p
-              data-i18n="demos.multi.lead"
-              class="lead"
-            >
+            <p data-i18n="demos.multi.eyebrow" class="eyebrow">04 · Multiple elements</p>
+            <h2 data-i18n="demos.multi.title" id="multi-title">Six elements, one loop.</h2>
+            <p data-i18n="demos.multi.lead" class="lead">
               Each tile has its own orientation, scale, delay and easing. They share a single animation frame, and only the ones near the viewport are measured.
             </p>
           </div>
@@ -575,21 +335,10 @@
             </figure>
           </div>
 
-          <div
-            class="subsection"
-            style="margin-top: var(--space-10)"
-          >
-            <p
-              data-i18n="demos.combos.eyebrow"
-              class="eyebrow"
-            >
-              05 · Scale × delay
-            </p>
+          <div class="subsection" style="margin-top: var(--space-10)">
+            <p data-i18n="demos.combos.eyebrow" class="eyebrow">05 · Scale × delay</p>
             <h2 data-i18n="demos.combos.title">Same image, three personalities.</h2>
-            <p
-              data-i18n="demos.combos.lead"
-              class="lead"
-            >
+            <p data-i18n="demos.combos.lead" class="lead">
               <code>data-scale</code> sets how far the image can travel; <code>data-delay</code> and <code>data-easing</code> set how it catches up. Scroll and stop to feel the
               difference.
             </p>
@@ -675,29 +424,12 @@
       </section>
 
       <!-- Performance -->
-      <section
-        class="section perf"
-        id="performance"
-        aria-labelledby="perf-title"
-      >
+      <section class="section perf" id="performance" aria-labelledby="perf-title">
         <div class="wrap">
           <header class="section-head">
-            <p
-              data-i18n="perf.eyebrow"
-              class="eyebrow"
-            >
-              Performance
-            </p>
-            <h2
-              data-i18n="perf.title"
-              id="perf-title"
-            >
-              Small enough to forget. Quiet enough to never notice.
-            </h2>
-            <p
-              data-i18n="perf.lead"
-              class="lead"
-            >
+            <p data-i18n="perf.eyebrow" class="eyebrow">Performance</p>
+            <h2 data-i18n="perf.title" id="perf-title">Small enough to forget. Quiet enough to never notice.</h2>
+            <p data-i18n="perf.lead" class="lead">
               Sizes below are measured from <code>dist/deadparallax.min.js</code> every time this site is built — nothing on this page is typed in by hand.
             </p>
           </header>
@@ -705,125 +437,53 @@
           <div class="perf__grid">
             <article class="card stat card--ticked stat">
               <span class="stat__value">{{dp:raw}}<span class="stat__unit">KB</span></span>
-              <span
-                data-i18n="perf.minified"
-                class="stat__label"
-                >Minified</span
-              >
-              <span
-                data-i18n="perf.minifiedNote"
-                class="stat__note"
-                >{{dp:raw-bytes}} bytes, a single self-executing file.</span
-              >
+              <span data-i18n="perf.minified" class="stat__label">Minified</span>
+              <span data-i18n="perf.minifiedNote" class="stat__note">{{dp:raw-bytes}} bytes, a single self-executing file.</span>
             </article>
             <article class="card stat">
               <span class="stat__value">0</span>
-              <span
-                data-i18n="perf.deps"
-                class="stat__label"
-                >Runtime dependencies</span
-              >
-              <span
-                data-i18n="perf.depsNote"
-                class="stat__note"
-                >No imports, no polyfills, no globals.</span
-              >
+              <span data-i18n="perf.deps" class="stat__label">Runtime dependencies</span>
+              <span data-i18n="perf.depsNote" class="stat__note">No imports, no polyfills, no globals.</span>
             </article>
             <article class="card stat">
               <span class="stat__value">2</span>
-              <span
-                data-i18n="perf.modes"
-                class="stat__label"
-                >Target modes</span
-              >
-              <span
-                data-i18n="perf.modesNote"
-                class="stat__note"
-                ><code>&lt;img&gt;</code> elements and CSS background images.</span
-              >
+              <span data-i18n="perf.modes" class="stat__label">Target modes</span>
+              <span data-i18n="perf.modesNote" class="stat__note"><code>&lt;img&gt;</code> elements and CSS background images.</span>
             </article>
             <article class="card stat">
               <span class="stat__value">1</span>
-              <span
-                data-i18n="perf.loop"
-                class="stat__label"
-                >Shared animation loop</span
-              >
-              <span
-                data-i18n="perf.loopNote"
-                class="stat__note"
-                >One <code>requestAnimationFrame</code> drives every element.</span
-              >
+              <span data-i18n="perf.loop" class="stat__label">Shared animation loop</span>
+              <span data-i18n="perf.loopNote" class="stat__note">One <code>requestAnimationFrame</code> drives every element.</span>
             </article>
             <article class="card stat">
               <span class="stat__value">0</span>
-              <span
-                data-i18n="perf.idle"
-                class="stat__label"
-                >Frames while idle</span
-              >
-              <span
-                data-i18n="perf.idleNote"
-                class="stat__note"
-                >The loop stops once everything has settled — verified by the E2E suite.</span
-              >
+              <span data-i18n="perf.idle" class="stat__label">Frames while idle</span>
+              <span data-i18n="perf.idleNote" class="stat__note">The loop stops once everything has settled — verified by the E2E suite.</span>
             </article>
             <article class="card stat">
               <span class="stat__value">1</span>
-              <span
-                data-i18n="perf.prop"
-                class="stat__label"
-                >Property animated</span
-              >
-              <span
-                data-i18n="perf.propNote"
-                class="stat__note"
-                >Only <code>transform</code> changes per frame, and every read happens before any write.</span
-              >
+              <span data-i18n="perf.prop" class="stat__label">Property animated</span>
+              <span data-i18n="perf.propNote" class="stat__note">Only <code>transform</code> changes per frame, and every read happens before any write.</span>
             </article>
           </div>
         </div>
       </section>
 
       <!-- Playground -->
-      <section
-        class="section playground"
-        id="playground"
-        aria-labelledby="pg-title"
-      >
+      <section class="section playground" id="playground" aria-labelledby="pg-title">
         <div class="wrap">
           <header class="section-head">
             <p class="eyebrow">Playground</p>
-            <h2
-              data-i18n="pg.title"
-              id="pg-title"
-            >
-              Turn the knobs. Copy the HTML.
-            </h2>
-            <p
-              data-i18n="pg.lead"
-              class="lead"
-            >
+            <h2 data-i18n="pg.title" id="pg-title">Turn the knobs. Copy the HTML.</h2>
+            <p data-i18n="pg.lead" class="lead">
               The controls only change the element's <code>data-*</code> attributes — the library notices on its own. Scroll inside the preview (or the page) to see the result.
             </p>
           </header>
 
           <div class="playground__grid">
             <div class="card playground__preview">
-              <div
-                data-i18n-aria-label="pg.previewLabel"
-                class="playground__scroller"
-                tabindex="0"
-                role="region"
-                aria-label="Scrollable preview"
-              >
-                <div
-                  data-i18n="pg.scrollDown"
-                  class="playground__spacer"
-                  aria-hidden="true"
-                >
-                  ↓ Scroll inside the preview ↓
-                </div>
+              <div data-i18n-aria-label="pg.previewLabel" class="playground__scroller" tabindex="0" role="region" aria-label="Scrollable preview">
+                <div data-i18n="pg.scrollDown" class="playground__spacer" aria-hidden="true">↓ Scroll inside the preview ↓</div>
                 <div class="frame playground__frame">
                   <img
                     data-i18n-alt="pg.alt"
@@ -842,143 +502,59 @@
                     data-easing="ease-out"
                   />
                 </div>
-                <div
-                  data-i18n="pg.scrollUp"
-                  class="playground__spacer playground__spacer--end"
-                  aria-hidden="true"
-                >
-                  ↑ And back up ↑
-                </div>
+                <div data-i18n="pg.scrollUp" class="playground__spacer playground__spacer--end" aria-hidden="true">↑ And back up ↑</div>
               </div>
             </div>
 
             <div>
-              <form
-                class="card playground__controls"
-                id="pg-form"
-              >
+              <form class="card playground__controls" id="pg-form">
                 <fieldset class="field">
-                  <legend
-                    data-i18n="pg.orientation"
-                    class="field__label"
-                  >
-                    Orientation <code>data-orientation</code>
-                  </legend>
+                  <legend data-i18n="pg.orientation" class="field__label">Orientation <code>data-orientation</code></legend>
                   <div class="segmented">
-                    <label
-                      ><input
-                        type="radio"
-                        name="orientation"
-                        value="vertical"
-                        checked
-                      /><span data-i18n="pg.vertical">Vertical</span></label
-                    >
-                    <label
-                      ><input
-                        type="radio"
-                        name="orientation"
-                        value="horizontal"
-                      /><span data-i18n="pg.horizontal">Horizontal</span></label
-                    >
+                    <label><input type="radio" name="orientation" value="vertical" checked /><span data-i18n="pg.vertical">Vertical</span></label>
+                    <label><input type="radio" name="orientation" value="horizontal" /><span data-i18n="pg.horizontal">Horizontal</span></label>
                   </div>
                 </fieldset>
 
                 <div class="field">
-                  <label
-                    class="field__label"
-                    for="pg-scale"
-                  >
+                  <label class="field__label" for="pg-scale">
                     <span data-i18n="pg.scale">Scale <code>data-scale</code></span>
                     <output for="pg-scale">1.2×</output>
                   </label>
-                  <input
-                    type="range"
-                    id="pg-scale"
-                    name="scale"
-                    min="1.05"
-                    max="2"
-                    step="0.05"
-                    value="1.2"
-                  />
+                  <input type="range" id="pg-scale" name="scale" min="1.05" max="2" step="0.05" value="1.2" />
                 </div>
 
                 <div class="field">
-                  <label
-                    class="field__label"
-                    for="pg-delay"
-                  >
+                  <label class="field__label" for="pg-delay">
                     <span data-i18n="pg.delay">Delay <code>data-delay</code></span>
                     <output for="pg-delay">0 s</output>
                   </label>
-                  <input
-                    type="range"
-                    id="pg-delay"
-                    name="delay"
-                    min="0"
-                    max="1.5"
-                    step="0.05"
-                    value="0"
-                  />
+                  <input type="range" id="pg-delay" name="delay" min="0" max="1.5" step="0.05" value="0" />
                 </div>
 
                 <div class="field">
-                  <label
-                    class="field__label"
-                    for="pg-easing"
+                  <label class="field__label" for="pg-easing"
                     ><span data-i18n="pg.easing">Easing <code>data-easing</code></span></label
                   >
-                  <select
-                    class="select"
-                    id="pg-easing"
-                    name="easing"
-                    aria-describedby="pg-easing-hint"
-                  >
+                  <select class="select" id="pg-easing" name="easing" aria-describedby="pg-easing-hint">
                     <option value="linear">linear</option>
                     <option value="ease">ease</option>
                     <option value="ease-in">ease-in</option>
-                    <option
-                      value="ease-out"
-                      selected
-                    >
-                      ease-out
-                    </option>
+                    <option value="ease-out" selected>ease-out</option>
                     <option value="ease-in-out">ease-in-out</option>
                   </select>
-                  <p
-                    data-i18n="pg.hint"
-                    class="playground__hint"
-                    id="pg-easing-hint"
-                  >
-                    Only has an effect when delay is greater than 0.
-                  </p>
+                  <p data-i18n="pg.hint" class="playground__hint" id="pg-easing-hint">Only has an effect when delay is greater than 0.</p>
                 </div>
 
                 <div class="playground__actions">
-                  <button
-                    data-i18n="pg.reset"
-                    class="btn btn--sm btn--ghost"
-                    type="reset"
-                  >
-                    Reset to defaults
-                  </button>
+                  <button data-i18n="pg.reset" class="btn btn--sm btn--ghost" type="reset">Reset to defaults</button>
                 </div>
               </form>
 
               <figure class="code">
                 <figcaption class="code__head">
-                  <span
-                    data-i18n="pg.codeTitle"
-                    class="code__title"
-                    >Generated HTML — read from the live element</span
-                  >
-                  <button
-                    data-i18n="common.copy"
-                    type="button"
-                    class="copy-btn"
-                    data-copy
-                  >
-                    Copy
-                  </button>
+                  <span data-i18n="pg.codeTitle" class="code__title">Generated HTML — read from the live element</span>
+                  <button data-i18n="common.copy" type="button" class="copy-btn" data-copy>Copy</button>
                 </figcaption>
                 <pre class="code__body"><code id="pg-code" class="lang-html" aria-live="polite"></code></pre>
               </figure>
@@ -988,132 +564,52 @@
       </section>
 
       <!-- Install -->
-      <section
-        class="section install"
-        id="install"
-        aria-labelledby="install-title"
-      >
+      <section class="section install" id="install" aria-labelledby="install-title">
         <div class="wrap">
           <header class="section-head">
-            <p
-              data-i18n="install.eyebrow"
-              class="eyebrow"
-            >
-              Install
-            </p>
-            <h2
-              data-i18n="install.title"
-              id="install-title"
-            >
-              One file. One tag. Done.
-            </h2>
-            <p
-              data-i18n="install.lead"
-              class="lead"
-            >
-              No package manager, bundler or initialisation code required.
-            </p>
+            <p data-i18n="install.eyebrow" class="eyebrow">Install</p>
+            <h2 data-i18n="install.title" id="install-title">One file. One tag. Done.</h2>
+            <p data-i18n="install.lead" class="lead">No package manager, bundler or initialisation code required.</p>
           </header>
 
           <div class="steps">
             <div class="card step">
               <h3 data-i18n="install.download.title">Download the file</h3>
-              <p
-                data-i18n="install.download.text"
-                class="muted"
-              >
-                A single minified, self-executing script — {{dp:raw}} KB, {{dp:gzip}} KB gzipped.
-              </p>
+              <p data-i18n="install.download.text" class="muted">A single minified, self-executing script — {{dp:raw}} KB, {{dp:gzip}} KB gzipped.</p>
               <div class="step__actions">
-                <a
-                  data-i18n="install.download.button"
-                  class="btn btn--primary btn--sm"
-                  href="./deadparallax.min.js"
-                  download
-                  >Download deadparallax.min.js</a
-                >
-                <a
-                  data-i18n="install.download.raw"
-                  class="btn btn--sm"
-                  href="./deadparallax.min.js"
-                  target="_blank"
-                  rel="noopener"
-                  >Open raw file</a
-                >
+                <a data-i18n="install.download.button" class="btn btn--primary btn--sm" href="./deadparallax.min.js" download>Download deadparallax.min.js</a>
+                <a data-i18n="install.download.raw" class="btn btn--sm" href="./deadparallax.min.js" target="_blank" rel="noopener">Open raw file</a>
               </div>
             </div>
             <div class="card step">
               <h3 data-i18n="install.script.title">Add the script tag</h3>
-              <p
-                data-i18n="install.script.text"
-                class="muted"
-              >
-                Anywhere in the page. <code>defer</code> is recommended.
-              </p>
-              <template
-                data-snippet
-                data-lang="html"
-                data-title="index.html"
-              >
-                <script
-                  src="/deadparallax.min.js"
-                  defer
-                ></script>
+              <p data-i18n="install.script.text" class="muted">Anywhere in the page. <code>defer</code> is recommended.</p>
+              <template data-snippet data-lang="html" data-title="index.html">
+                <script src="/deadparallax.min.js" defer></script>
               </template>
             </div>
             <div class="card step">
               <h3 data-i18n="install.markup.title">Mark up your elements</h3>
-              <p
-                data-i18n="install.markup.text"
-                class="muted"
-              >
-                Add the class. Attributes are optional — the defaults are sensible.
-              </p>
-              <template
-                data-snippet
-                data-lang="html"
-                data-title="index.html"
-              >
+              <p data-i18n="install.markup.text" class="muted">Add the class. Attributes are optional — the defaults are sensible.</p>
+              <template data-snippet data-lang="html" data-title="index.html">
                 <div class="frame">
-                  <img
-                    src="/images/city.webp"
-                    alt=""
-                    class="deadparallax"
-                    data-scale="1.25"
-                  />
+                  <img src="/images/city.webp" alt="" class="deadparallax" data-scale="1.25" />
                 </div>
               </template>
             </div>
           </div>
 
-          <div
-            class="subsection"
-            style="margin-top: var(--space-8)"
-          >
+          <div class="subsection" style="margin-top: var(--space-8)">
             <h3 data-i18n="install.file.title">The actual file</h3>
-            <p
-              data-i18n="install.file.text"
-              class="muted"
-            >
+            <p data-i18n="install.file.text" class="muted">
               This viewer loads the very same <code>deadparallax.min.js</code> that runs on this page and that the download button serves. Nothing here is a copy maintained by
               hand.
             </p>
           </div>
           <figure class="code">
             <figcaption class="code__head">
-              <span
-                data-i18n="install.file.caption"
-                class="code__title"
-                >dist/deadparallax.min.js · {{dp:raw-bytes}} bytes</span
-              >
-              <button
-                data-i18n="common.copy"
-                type="button"
-                class="copy-btn"
-                data-copy
-              >
-                Copy
-              </button>
+              <span data-i18n="install.file.caption" class="code__title">dist/deadparallax.min.js · {{dp:raw-bytes}} bytes</span>
+              <button data-i18n="common.copy" type="button" class="copy-btn" data-copy>Copy</button>
             </figcaption>
             <pre class="code__body code__body--wrap"><code data-i18n="common.loading" id="viewer-code">Loading…</code></pre>
           </figure>
@@ -1124,39 +620,16 @@
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
         <div>
-          <a
-            class="brand"
-            href="./"
-          >
+          <a class="brand" href="./">
             <span class="brand__name">Dead<b>Parallax</b></span>
           </a>
-          <p
-            data-i18n="footer.text"
-            style="margin-top: var(--space-2)"
-          >
-            Dependency-free parallax · MIT licence · Original artwork generated for this site.
-          </p>
+          <p data-i18n="footer.text" style="margin-top: var(--space-2)">Dependency-free parallax · MIT licence · Original artwork generated for this site.</p>
         </div>
-        <nav
-          data-i18n-aria-label="common.navFooter"
-          aria-label="Footer"
-        >
-          <a
-            data-i18n="nav.demos"
-            href="#demos"
-            >Demos</a
-          >
+        <nav data-i18n-aria-label="common.navFooter" aria-label="Footer">
+          <a data-i18n="nav.demos" href="#demos">Demos</a>
           <a href="#playground">Playground</a>
-          <a
-            data-i18n="nav.install"
-            href="#install"
-            >Install</a
-          >
-          <a
-            data-i18n="footer.docs"
-            href="./docs/"
-            >Documentation</a
-          >
+          <a data-i18n="nav.install" href="#install">Install</a>
+          <a data-i18n="footer.docs" href="./docs/">Documentation</a>
         </nav>
       </div>
     </footer>
