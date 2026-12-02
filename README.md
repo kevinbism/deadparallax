@@ -1,89 +1,149 @@
 # DeadParallax
 
-Ultra-lightweight, dependency-free parallax for images and CSS backgrounds — configured entirely with HTML attributes.
+Ultra-lightweight, dependency-free parallax for images and CSS backgrounds, configured entirely with HTML attributes.
+
+[Website](https://deadparallax.vercel.app/) | [Documentation](https://deadparallax.vercel.app/docs/) |
+[Playground](https://deadparallax.vercel.app/#playground) | [Download](https://deadparallax.vercel.app/deadparallax.min.js)
+
+DeadParallax adds scroll-driven parallax to your pages without a single line of JavaScript on your side. Include one
+small file (under 5 KB, about 2 KB gzipped), add a class to an image or to an element with a background image, and it
+starts moving as the page scrolls.
+
+## Features
+
+- **No JavaScript to write.** No import, no constructor, no `init()` call, nothing added to `window`.
+- **Images and backgrounds.** Works on `<img>` elements and on any element with a CSS `background-image`. Content
+  inside a background element never moves.
+- **Vertical or horizontal.** Both driven by normal vertical scrolling.
+- **Smooth on every screen.** Optional delay and easing behave the same at 60, 120 or 144 Hz.
+- **Quiet by design.** One shared animation loop that stops completely while nothing moves, and only elements near the
+  viewport are updated.
+- **Accessible.** Respects `prefers-reduced-motion`: when it is set, nothing moves.
+- **Safe.** If the browser lacks a required API, the page simply stays static.
+
+## Getting started
+
+1. Download [`deadparallax.min.js`](https://deadparallax.vercel.app/deadparallax.min.js) and put it with your other
+   static files.
+2. Load it with a normal script tag:
+
+   ```html
+   <script src="/js/deadparallax.min.js" defer></script>
+   ```
+
+3. Add the `deadparallax` class to an image inside a container that clips it:
+
+   ```html
+   <div style="overflow: hidden; height: 60vh">
+     <img src="/images/city.webp" alt="" class="deadparallax"
+       style="display: block; width: 100%; height: 100%; object-fit: cover">
+   </div>
+   ```
+
+That is the whole setup. The image is slightly enlarged and moves inside its container as you scroll, so the container
+needs `overflow: hidden` and a size.
+
+### Background images
+
+Any element that is not an `<img>` is treated as a background target. Its `background-image` moves on a layer behind the
+element's content:
 
 ```html
-<script src="/deadparallax.min.js" defer></script>
-
-<div style="overflow: hidden; height: 60vh">
-  <img src="/images/city.webp" alt="" class="deadparallax"
-    data-orientation="vertical" data-scale="1.25" data-delay="0.15" data-easing="ease-out"
-    style="display: block; width: 100%; height: 100%; object-fit: cover">
-</div>
+<section class="hero deadparallax" data-orientation="horizontal"
+  style="background-image: url('/images/background.webp'); background-size: cover; min-height: 70vh">
+  <h1>Text and buttons here stay in place</h1>
+</section>
 ```
 
-| Attribute | Values | Default |
-|---|---|---|
-| `data-orientation` | `vertical`, `horizontal` | `vertical` |
-| `data-scale` | number > 1 (max 3) | `1.2` |
-| `data-delay` | seconds, 0 – 2 | `0` |
-| `data-easing` | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` | `ease-out` |
+## Options
 
-Full documentation lives in the website (`docs/index.html`).
+Every option is an optional `data-*` attribute on the element:
 
-## Development
+| Attribute          | Values                                                 | Default    | What it does                                    |
+| ------------------ | ------------------------------------------------------ | ---------- | ----------------------------------------------- |
+| `data-orientation` | `vertical`, `horizontal`                               | `vertical` | Direction in which the image moves.             |
+| `data-scale`       | number greater than 1, up to 3                         | `1.2`      | How much the image is enlarged; sets the range of movement. |
+| `data-delay`       | seconds, from 0 to 2                                   | `0`        | How long the image takes to catch up with the scroll. |
+| `data-easing`      | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` | `ease-out` | Curve used while catching up (when a delay is set). |
 
-Requires Node 22.12+ and pnpm.
+```html
+<img src="/images/city.webp" alt="" class="deadparallax"
+  data-orientation="vertical" data-scale="1.25" data-delay="0.15" data-easing="ease-out">
+```
+
+Numbers are written without units (`0.2`, not `0.2s`). Invalid values fall back to the default, and values above the
+maximum are capped. Attributes can be changed at any time and the new values apply immediately.
+
+Good to know: elements are collected once, when the library starts. Elements added to the page later (for example by a
+client-side router) are not picked up.
+
+## Browser support
+
+Current versions of Chrome, Edge, Firefox and Safari (14 and later), on desktop and mobile. Internet Explorer is not
+supported.
+
+## Documentation
+
+The [documentation](https://deadparallax.vercel.app/docs/) covers everything else: recommended container CSS,
+responsive backgrounds, multiple elements on one page, performance tips, accessibility and troubleshooting. The
+[playground](https://deadparallax.vercel.app/#playground) lets you try every option live and copy the resulting markup.
+
+## Contributing
+
+Contributions are welcome: bug reports, fixes, documentation improvements and translations.
+
+### Before you start
+
+- For bugs, [open an issue](https://github.com/kevinbism/deadparallax/issues) with the browser and version, a minimal
+  HTML example and what you expected to happen.
+- For new features or larger changes, open an issue first so the idea can be discussed before you spend time on it. The
+  library is intentionally small: features that grow the bundle or add a JavaScript API need a strong reason.
+
+### Local setup
+
+Requires Node 22.12 or later and [pnpm](https://pnpm.io/) (npm and Yarn are not supported).
 
 ```bash
 pnpm install
-pnpm exec playwright install   # browsers for the E2E tests and `pnpm art`
-pnpm dev          # rebuilds dist/deadparallax.min.js on change + serves the site
-pnpm build        # library (dist/) + size report + website (dist-site/)
-pnpm build:lib    # dist/deadparallax.min.js and dist/size.json
-pnpm build:site   # website, using the built library
-pnpm preview      # serve dist-site/
+pnpm exec playwright install   # browsers for the end-to-end tests
+pnpm dev                       # rebuilds the library on change and serves the website
+```
+
+Other useful commands:
+
+```bash
+pnpm build       # library and website
 pnpm typecheck
-pnpm test         # unit tests (Vitest)
-pnpm test:e2e     # browser tests (Playwright) — run `pnpm build:lib` first
-pnpm art          # regenerate the original demo artwork (src/site/assets/art)
+pnpm test        # unit tests
+pnpm test:e2e    # browser tests; run `pnpm build:lib` first, they use the built file
 ```
 
-### Layout
+### Guidelines
 
-```
-src/engine/   config, easing, geometry, smoothing (pure) + scheduler, targets, init (DOM)
-src/lib/      IIFE entry → dist/deadparallax.min.js
-src/site/     website scripts and styles (no framework)
-tests/unit/   Vitest, Node environment (engine modules are DOM-free)
-tests/e2e/    Playwright specs + fixtures, always against the built file
-scripts/      dev server, size report, artwork generator, static test server
-```
+- **No runtime dependencies** and no frontend frameworks, in the library or in the website.
+- **Keep the public contract.** The library configures itself from HTML attributes only: no exports, no globals, no
+  listeners or observers on pages without `.deadparallax` elements. The build fails if this is broken.
+- **Mind the size.** The minified file must stay within the 5 KB gzip budget; `pnpm build:lib` writes the current size
+  to `dist/size.json`.
+- **Add tests.** Logic changes need unit tests (`tests/unit/`); behaviour visible in the browser needs an end-to-end
+  test (`tests/e2e/`).
+- **Never edit generated sizes or copies of the library.** The website uses the built file and fills in every size
+  figure automatically.
+- **Translations.** The website is in English and Italian. When you add or change English text in the website, update
+  `src/site/i18n/it.ts` too; the build fails on a missing or unused translation key.
+- **Code style.** TypeScript in strict mode. Format with [Prettier](https://prettier.io/) using the repository's
+  `.prettierrc.json`.
 
-The site never contains a copy of the library: `vite.site.config.ts` serves/emits `dist/deadparallax.min.js`
-unchanged and fills every size figure from `dist/size.json`.
+### Commits and pull requests
 
-### Languages
+- Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `refactor:`, `test:`,
+  `chore:`, with an optional scope, for example `fix(i18n): ...`.
+- Keep each pull request focused on one change, and describe what it changes and how you tested it.
+- Before opening it, make sure `pnpm typecheck`, `pnpm test` and `pnpm build` pass. If you touched the library, run the
+  end-to-end tests as well.
+- Changes to scrolling behaviour should also be checked on a real Safari or iOS device when possible.
 
-The site is in English (`/`, `/docs/`) and Italian (`/it/`, `/it/docs/`). The English HTML is the only source:
-translatable elements carry `data-i18n="key"` (inner HTML) or `data-i18n-<attr>="key"` (an attribute, e.g.
-`data-i18n-alt`), and `src/site/i18n/it.ts` holds the Italian values. `it/index.html` and `it/docs/index.html` are
-stubs the build fills with the translated pages. The build fails on a missing or unused key, so when you change or add
-English text, update `it.ts` too. Strings produced by scripts live in `src/site/i18n/ui.ts`.
-
-The header language switch (a button and a menu of links, not a native `<select>`, whose popup browsers close on scroll) stores the choice in `localStorage` (`deadparallax:lang`); an inline script in each page's
-`<head>` sends returning visitors to their language before anything renders. Without a stored choice, the requested
-page is shown, so English is the default.
-
-### Deploying (Vercel)
-
-`vercel.json` holds the whole setup: `pnpm build`, output `dist-site/`, trailing-slash redirects (the pages use
-relative links), long-lived caching for the hashed files in `/assets/`. Import the repository with the root as the
-project directory; nothing needs to be set in the dashboard. Canonical and `hreflang` links use the production domain
-Vercel exposes at build time (`VERCEL_PROJECT_PRODUCTION_URL`), or `SITE_URL` if set.
-
-## Manual Safari / iOS checklist
-
-Playwright's WebKit is close to Safari but not identical to every release. Before a release, check on real hardware
-(macOS Safari and iOS Safari, latest and previous major version):
-
-- [ ] Momentum (inertial) scrolling on iOS: images keep moving smoothly and settle without a jump.
-- [ ] Collapsing/expanding the iOS address bar while scrolling causes no visible jump.
-- [ ] Background targets: layer stays behind content, rounded corners clip correctly, buttons inside are clickable.
-- [ ] Responsive background (demo 03) switches art when rotating the device.
-- [ ] Images with `srcset`, `loading="lazy"` start in the right position once decoded.
-- [ ] Settings › Accessibility › Motion › Reduce Motion: nothing moves; turning it off resumes without reload.
-- [ ] Playground: changing controls updates the image immediately.
+By contributing, you agree that your contributions are licensed under the MIT License.
 
 ## License
 
