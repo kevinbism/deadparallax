@@ -14,6 +14,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- Linked (not imported from JS) so it is render-blocking in dev too: no unstyled flash. -->
     <link rel="stylesheet" href="./src/site/styles/site.css" />
+    <!-- Display font of the above-the-fold headings: fetch it with the CSS, not after it (smaller swap). -->
+    <link rel="preload" as="font" type="font/woff2" href="./node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="./node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2" crossorigin />
     <!-- The hero background is the LCP element: fetch it in parallel with the CSS, at high priority. -->
     <link
       rel="preload"
@@ -495,6 +498,7 @@
                     width="1280"
                     height="720"
                     alt="Red halftone sun over a dark skyline"
+                    loading="lazy"
                     decoding="async"
                     data-orientation="vertical"
                     data-scale="1.2"

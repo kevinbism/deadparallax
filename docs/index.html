@@ -9,6 +9,9 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../src/site/styles/site.css" />
+    <!-- Display font of the above-the-fold headings: fetch it with the CSS, not after it (smaller swap). -->
+    <link rel="preload" as="font" type="font/woff2" href="../node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="../node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2" crossorigin />
     <script type="module" src="../src/site/docs.ts"></script>
     <script src="../deadparallax.min.js" defer></script>
   </head>

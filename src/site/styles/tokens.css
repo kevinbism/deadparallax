@@ -1,3 +1,32 @@
+/*
+ * Metric-matched stand-in for Unbounded while it downloads (font-display: swap).
+ * Arial Black is ~15% (700) / ~17% (800) narrower than Unbounded, so the unscaled
+ * fallback wrapped the hero title differently and the swap reflowed the hero.
+ * size-adjust = Unbounded width / Arial Black width (800: tuned so the EN and IT hero
+ * titles break into the same lines at most viewport widths, 320–1600 px);
+ * ascent/descent = Unbounded's 1.0 / 0.25 em, divided by size-adjust.
+ * Systems without Arial Black (Android, Linux) skip this face.
+ */
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src: local('Arial Black'), local('ArialBlack');
+  font-weight: 100 750;
+  size-adjust: 115%;
+  ascent-override: 87%;
+  descent-override: 21.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Unbounded Fallback';
+  src: local('Arial Black'), local('ArialBlack');
+  font-weight: 751 900;
+  size-adjust: 118%;
+  ascent-override: 84.7%;
+  descent-override: 21.2%;
+  line-gap-override: 0%;
+}
+
 /* DeadParallax design tokens. The site is always dark. */
 :root {
   color-scheme: dark;
@@ -27,7 +56,7 @@
   --tok-punct: #96949a;
 
   /* Typography */
-  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-display: 'Unbounded', 'Unbounded Fallback', 'Arial Black', system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
