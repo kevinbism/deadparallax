@@ -78,8 +78,7 @@ export const it: Dictionary = {
   'perf.propNote': 'A ogni frame cambia solo <code>transform</code>, e tutte le letture avvengono prima di qualsiasi scrittura.',
 
   'pg.title': 'Gira le manopole. Copia l’HTML.',
-  'pg.lead':
-    'I controlli cambiano solo gli attributi <code>data-*</code> dell’elemento — la libreria se ne accorge da sola. Scorri dentro l’anteprima (o la pagina) per vedere il risultato.',
+  'pg.lead': 'I controlli cambiano solo gli attributi <code>data-*</code> dell’elemento. Scorri dentro l’anteprima (o la pagina) per vedere il risultato.',
   'pg.previewLabel': 'Anteprima scorrevole',
   'pg.scrollDown': '↓ Scorri dentro l’anteprima ↓',
   'pg.scrollUp': '↑ E torna su ↑',
