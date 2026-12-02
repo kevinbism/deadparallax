@@ -27,12 +27,11 @@ export const it: Dictionary = {
 
   // Home
   'meta.title': 'DeadParallax — parallax che non pesa quasi nulla',
-  'meta.description':
-    'DeadParallax è una libreria di parallax senza dipendenze: un tag script, una classe, quattro attributi data. {{dp:gzip}} KB con gzip.',
+  'meta.description': 'DeadParallax è una libreria di parallax senza dipendenze: un tag script, una classe, quattro data-attribute. {{dp:gzip}} KB con gzip.',
   'hero.badge': '<strong>{{dp:raw}} KB</strong> minificato · zero dipendenze',
   'hero.title': 'Parallax che non pesa <span class="hero__accent">quasi nulla.</span>',
   'hero.lead':
-    'Un tag script, una classe, quattro attributi data. DeadParallax muove immagini e sfondi CSS con un unico ciclo di animazione condiviso — e non lavora affatto quando nulla si muove.',
+    'Un tag script, una classe, quattro data-attribute. DeadParallax muove immagini e sfondi CSS con un unico ciclo di animazione condiviso — e non lavora affatto quando nulla si muove.',
   'hero.ctaDemos': 'Guarda le demo',
   'hero.ctaDocs': 'Leggi la documentazione',
   'hero.snippetTitle': 'Questa è l’intera API',
@@ -44,18 +43,16 @@ export const it: Dictionary = {
     'Il comportamento predefinito. L’immagine viene ingrandita dentro una cornice che la ritaglia e si sposta sull’asse Y in senso opposto allo scroll: scorrendo verso il basso sale dentro la cornice, così sembra muoversi più veloce del contenuto attorno.',
   'demos.vertical.alt': 'Skyline notturno stilizzato sotto un cielo rosso a retino',
   'demos.horizontal.title': 'Immagine orizzontale',
-  'demos.horizontal.text':
-    'Stesso scroll verticale della pagina, asse diverso: l’immagine scorre di lato. La pagina invece non scorre mai in orizzontale.',
+  'demos.horizontal.text': 'Stesso scroll verticale della pagina, asse diverso: l’immagine scorre di lato. La pagina invece non scorre mai in orizzontale.',
   'demos.horizontal.alt': 'Panorama di creste sovrapposte e lune rosse a retino',
   'demos.bg.tag': '03 · Sfondo CSS',
   'demos.bg.title': 'Si muove solo lo sfondo.',
   'demos.bg.text':
-    'Questa sezione è un semplice <code>div</code> con un <code>background-image</code> CSS. DeadParallax muove l’immagine su un proprio layer GPU dietro al contenuto — questa card, il testo e il pulsante restano esattamente dove li ha messi il layout. Sugli schermi verticali una media query carica un’immagine diversa, e il layer la segue.',
+    'Questa sezione è un semplice <code>div</code> con un <code>background-image</code> CSS. DeadParallax muove l’immagine su un proprio layer dietro al contenuto — questa card, il testo e il pulsante restano esattamente nella loro posizione.',
   'demos.bg.link': 'Come funziona la modalità sfondo',
   'demos.multi.eyebrow': '04 · Più elementi',
   'demos.multi.title': 'Sei elementi, un solo ciclo.',
-  'demos.multi.lead':
-    'Ogni riquadro ha orientamento, scala, delay ed easing propri. Condividono un unico frame di animazione, e vengono misurati solo quelli vicini al viewport.',
+  'demos.multi.lead': 'Ogni riquadro ha orientamento, scala, delay ed easing propri. Condividono un unico frame di animazione, e vengono misurati solo quelli vicini al viewport.',
   'demos.combos.eyebrow': '05 · Scala × delay',
   'demos.combos.title': 'Stessa immagine, tre personalità.',
   'demos.combos.lead':
@@ -66,8 +63,7 @@ export const it: Dictionary = {
 
   'perf.eyebrow': 'Prestazioni',
   'perf.title': 'Così piccola da dimenticarla. Così silenziosa da non notarla mai.',
-  'perf.lead':
-    'Le dimensioni qui sotto vengono misurate da <code>dist/deadparallax.min.js</code> a ogni build del sito — niente in questa pagina è scritto a mano.',
+  'perf.lead': 'Le dimensioni qui sotto vengono misurate da <code>dist/deadparallax.min.js</code> a ogni build del sito.',
   'perf.minified': 'Minificato',
   'perf.minifiedNote': '{{dp:raw-bytes}} byte, un unico file auto-eseguibile.',
   'perf.gzipped': 'Con gzip',
@@ -119,8 +115,7 @@ export const it: Dictionary = {
 
   // Docs
   'docs.meta.title': 'Documentazione — DeadParallax',
-  'docs.meta.description':
-    'Come integrare DeadParallax: installazione, parallax su immagini e sfondi CSS, tutti gli attributi data, prestazioni, compatibilità e accessibilità.',
+  'docs.meta.description': 'Come integrare DeadParallax: installazione, parallax su immagini e sfondi CSS, tutti gli data-attribute, prestazioni, compatibilità e accessibilità.',
   'docs.nav.summary': 'In questa pagina',
   'docs.nav.label': 'Documentazione',
   'docs.nav.introduction': 'Introduzione',
@@ -276,8 +271,7 @@ export const it: Dictionary = {
   'docs.multiple.text':
     'Aggiungi la classe a quanti elementi vuoi, mescolando immagini e sfondi. Ognuno mantiene le proprie impostazioni; tutti condividono un unico ciclo di animazione, e vengono misurati o aggiornati solo gli elementi vicini al viewport.',
   'docs.multiple.snippet': 'Una galleria con impostazioni diverse',
-  'docs.multiple.nested':
-    'Gli elementi parallax annidati (un’immagine parallax dentro uno sfondo parallax) funzionano, ma visivamente sono raramente una buona idea.',
+  'docs.multiple.nested': 'Gli elementi parallax annidati (un’immagine parallax dentro uno sfondo parallax) funzionano, ma visivamente sono raramente una buona idea.',
 
   'docs.performance.title': 'Considerazioni sulle prestazioni',
   'docs.performance.text': 'Il motore è progettato per fare il meno possibile, il meno spesso possibile:',
@@ -325,8 +319,7 @@ export const it: Dictionary = {
 
   'docs.troubleshooting.title': 'Risoluzione dei problemi',
   'docs.troubleshooting.spillTitle': 'L’immagine ingrandita deborda sul layout',
-  'docs.troubleshooting.spillText':
-    'Il contenitore ha bisogno di <code>overflow: hidden</code>. Vedi <a href="#image">integrazione con immagini</a>.',
+  'docs.troubleshooting.spillText': 'Il contenitore ha bisogno di <code>overflow: hidden</code>. Vedi <a href="#image">integrazione con immagini</a>.',
   'docs.troubleshooting.nothingTitle': 'Non si muove nulla',
   'docs.troubleshooting.nothingList': `
             <li>Verifica che la classe sia esattamente <code>deadparallax</code> e che l’URL dello script si carichi (pannello Rete).</li>
@@ -347,6 +340,5 @@ export const it: Dictionary = {
   'docs.troubleshooting.dropdownText':
     'Gli elementi con sfondo ricevono <code>isolation: isolate</code>, che confina lo <code>z-index</code> dei figli dentro l’elemento. Dai all’elemento stesso uno <code>z-index</code> (con <code>position</code>) per portarlo sopra gli elementi vicini.',
   'docs.troubleshooting.twiceTitle': 'Lo script viene eseguito due volte',
-  'docs.troubleshooting.twiceText':
-    'Includi il file una sola volta per pagina. Due copie creerebbero ciascuna un proprio layer per gli elementi con sfondo.',
+  'docs.troubleshooting.twiceText': 'Includi il file una sola volta per pagina. Due copie creerebbero ciascuna un proprio layer per gli elementi con sfondo.',
 };
