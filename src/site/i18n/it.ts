@@ -24,6 +24,8 @@ export const it: Dictionary = {
   'nav.download': 'Scarica',
   'footer.text': 'Parallax senza dipendenze · Licenza MIT · Illustrazioni originali generate per questo sito.',
   'footer.docs': 'Documentazione',
+  'footer.credits': 'Progettato e sviluppato da <a href="https://github.com/kevinbism" rel="author">Kevin Ramirez</a>',
+  'footer.repoLabel': 'Codice sorgente di DeadParallax su GitHub',
 
   // Home
   'meta.title': 'DeadParallax — parallax che non pesa quasi nulla',

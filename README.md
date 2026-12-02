@@ -84,3 +84,7 @@ Playwright's WebKit is close to Safari but not identical to every release. Befor
 - [ ] Images with `srcset`, `loading="lazy"` start in the right position once decoded.
 - [ ] Settings › Accessibility › Motion › Reduce Motion: nothing moves; turning it off resumes without reload.
 - [ ] Playground: changing controls updates the image immediately.
+
+## License
+
+[MIT](LICENSE) © 2026 [Kevin Ramirez](https://github.com/kevinbism)
