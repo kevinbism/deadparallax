@@ -20,6 +20,11 @@ html {
   scroll-margin-top: 0;
 }
 
+/* Fix for docs page */
+:where(main.docs-content, main.docs-content *) {
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
