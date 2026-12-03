@@ -47,6 +47,10 @@
   /* Accent tint with ≥ 4.5:1 contrast on the background, for small text. */
   --color-accent-text: #c98189;
   --color-success: #8fb39d;
+  /* Warning (invalid-value notes): muted yellow, text ≥ 4.5:1 on its subtle background. */
+  --color-warning: #e2bd5b;
+  --color-warning-border: #6e5a24;
+  --color-warning-subtle: #241f12;
 
   /* Syntax */
   --tok-tag: #c98189;

@@ -203,7 +203,7 @@ export const it: Dictionary = {
   'docs.orientation.meta': `
             <div><dt>Valori</dt><dd>vertical · horizontal</dd></div>
             <div><dt>Predefinito</dt><dd>vertical</dd></div>
-            <div><dt>Valore non valido</dt><dd>→ vertical</dd></div>
+            <div class="attr-meta__invalid"><dt>Valore non valido</dt><dd>"diagonal" → vertical</dd><dd class="attr-meta__note">Al suo posto viene usato il valore predefinito, con un avviso in console.</dd></div>
           `,
   'docs.orientation.list': `
             <li><code>vertical</code> — l’immagine si muove sull’asse Y, in senso opposto allo scroll: scorrendo verso il basso sale dentro la cornice.</li>
@@ -216,7 +216,7 @@ export const it: Dictionary = {
   'docs.scale.meta': `
             <div><dt>Valori</dt><dd>numero &gt; 1 (max 3)</dd></div>
             <div><dt>Predefinito</dt><dd>1.4</dd></div>
-            <div><dt>Valore non valido</dt><dd>→ 1.4 · sopra 3 → 3</dd></div>
+            <div class="attr-meta__invalid"><dt>Valore non valido</dt><dd>"1.5x" → 1.4 · "5" → 3</dd><dd class="attr-meta__note">Al suo posto viene usato il valore predefinito; sopra 3 il valore viene limitato a 3. In entrambi i casi compare un avviso in console.</dd></div>
           `,
   'docs.scale.travel':
     'L’immagine si sposta di <code>±(scale − 1) × size / 2</code> pixel, dove <em>size</em> è l’altezza (verticale) o la larghezza (orizzontale) dell’immagine. Un’immagine alta 500&nbsp;px con <code>data-scale="1.2"</code> si sposta di 50&nbsp;px in ciascuna direzione mentre attraversa il viewport. I valori sono numeri semplici: <code>"1.5"</code> è valido, <code>"1.5x"</code> e <code>"150%"</code> no.',
@@ -233,7 +233,7 @@ export const it: Dictionary = {
   'docs.delay.meta': `
             <div><dt>Valori</dt><dd>secondi, 0 – 2</dd></div>
             <div><dt>Predefinito</dt><dd>0 (nessuno smoothing)</dd></div>
-            <div><dt>Valore non valido</dt><dd>→ 0 · sopra 2 → 2</dd></div>
+            <div class="attr-meta__invalid"><dt>Valore non valido</dt><dd>"0.2s" → 0 · "5" → 2</dd><dd class="attr-meta__note">Al suo posto viene usato il valore predefinito; sopra 2 il valore viene limitato a 2. In entrambi i casi compare un avviso in console.</dd></div>
           `,
   'docs.delay.list': `
             <li><code>0</code> disattiva lo smoothing: l’immagine viene posizionata subito a ogni frame.</li>
@@ -248,7 +248,7 @@ export const it: Dictionary = {
   'docs.easing.meta': `
             <div><dt>Valori</dt><dd>linear · ease · ease-in · ease-out · ease-in-out</dd></div>
             <div><dt>Predefinito</dt><dd>ease-out</dd></div>
-            <div><dt>Valore non valido</dt><dd>→ ease-out</dd></div>
+            <div class="attr-meta__invalid"><dt>Valore non valido</dt><dd>"bounce" → ease-out</dd><dd class="attr-meta__note">Al suo posto viene usato il valore predefinito, con un avviso in console.</dd></div>
           `,
   'docs.easing.curves': 'Le curve sono identiche alle funzioni di temporizzazione CSS con lo stesso nome:',
   'docs.easing.defaultCurve': 'ease-out · predefinito',

@@ -596,6 +596,26 @@
   font: 500 var(--text-sm) / 1.5 var(--font-mono);
 }
 
+/* "Invalid value" card: highlighted as a warning. */
+.attr-meta .attr-meta__invalid {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-subtle);
+}
+
+.attr-meta__invalid dt {
+  color: var(--color-warning);
+}
+
+.attr-meta__invalid dt::before {
+  content: '\26A0\FE0E\00A0' / '';
+}
+
+.attr-meta .attr-meta__note {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font: 400 var(--text-xs) / 1.5 var(--font-body);
+}
+
 @media (max-width: 640px) {
   .attr-meta {
     grid-template-columns: minmax(0, 1fr);

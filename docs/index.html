@@ -311,9 +311,10 @@
               <dt>Default</dt>
               <dd>vertical</dd>
             </div>
-            <div>
+            <div class="attr-meta__invalid">
               <dt>Invalid value</dt>
-              <dd>→ vertical</dd>
+              <dd>"diagonal" → vertical</dd>
+              <dd class="attr-meta__note">The default is used instead, with a console warning.</dd>
             </div>
           </dl>
           <ul data-i18n="docs.orientation.list">
@@ -374,9 +375,10 @@
               <dt>Default</dt>
               <dd>1.4</dd>
             </div>
-            <div>
+            <div class="attr-meta__invalid">
               <dt>Invalid value</dt>
-              <dd>→ 1.4 · above 3 → 3</dd>
+              <dd>"1.5x" → 1.4 · "5" → 3</dd>
+              <dd class="attr-meta__note">The default is used instead; values above 3 are capped at 3. Both log a console warning.</dd>
             </div>
           </dl>
           <p data-i18n="docs.scale.travel">
@@ -460,9 +462,10 @@
               <dt>Default</dt>
               <dd>0 (no smoothing)</dd>
             </div>
-            <div>
+            <div class="attr-meta__invalid">
               <dt>Invalid value</dt>
-              <dd>→ 0 · above 2 → 2</dd>
+              <dd>"0.2s" → 0 · "5" → 2</dd>
+              <dd class="attr-meta__note">The default is used instead; values above 2 are capped at 2. Both log a console warning.</dd>
             </div>
           </dl>
           <ul data-i18n="docs.delay.list">
@@ -529,9 +532,10 @@
               <dt>Default</dt>
               <dd>ease-out</dd>
             </div>
-            <div>
+            <div class="attr-meta__invalid">
               <dt>Invalid value</dt>
-              <dd>→ ease-out</dd>
+              <dd>"bounce" → ease-out</dd>
+              <dd class="attr-meta__note">The default is used instead, with a console warning.</dd>
             </div>
           </dl>
           <p data-i18n="docs.easing.curves">The curves are identical to the CSS timing functions of the same name:</p>
