@@ -181,14 +181,34 @@
             Put the class on an <code>&lt;img&gt;</code>. The image is scaled up and moved with a GPU-friendly <code>transform</code>, so it needs a container that clips it and
             gives it a size.
           </p>
+          <!-- prettier-ignore -->
           <template data-snippet data-lang="html" data-title="index.html">
             <div class="parallax-container">
-              <img src="/images/example.webp" alt="Example image" class="deadparallax" data-orientation="vertical" data-scale="1.25" data-delay="0.15" data-easing="ease-out" />
+              <img
+                src="/images/example.webp"
+                alt="Example image"
+                class="deadparallax"
+                data-orientation="vertical"
+                data-scale="1.25"
+                data-delay="0.15"
+                data-easing="ease-out" />
             </div>
           </template>
+          <!-- prettier-ignore -->
           <template data-i18n-data-title="docs.image.cssSnippet" data-snippet data-lang="css" data-title="styles.css — recommended container setup">
-            .parallax-container { position: relative; overflow: hidden; /* required: clips the enlarged image */ aspect-ratio: 16 / 9; /* or a fixed height */ border-radius: 16px;
-            /* optional, clipping follows it */ } .parallax-container img { display: block; width: 100%; height: 100%; object-fit: cover; /* fill the frame without distortion */ }
+            .parallax-container {
+              position: relative;
+              overflow: hidden; /* required: clips the enlarged image */
+              aspect-ratio: 16 / 9; /* or a fixed height */
+              border-radius: 16px; /* optional, clipping follows it */
+            }
+
+            .parallax-container img {
+              display: block;
+              width: 100%;
+              height: 100%;
+              object-fit: cover; /* fill the frame without distortion */
+            }
           </template>
           <h3 data-i18n="docs.image.whyTitle">Why each rule matters</h3>
           <ul data-i18n="docs.image.whyList">
@@ -226,9 +246,15 @@
               </div>
             </div>
           </template>
+          <!-- prettier-ignore -->
           <template data-snippet data-lang="css" data-title="styles.css">
-            .hero-background { min-height: 70vh; background-color: #0d0e11; /* stays visible while the image loads */ background-size: cover; background-position: center;
-            background-repeat: no-repeat; }
+            .hero-background {
+              min-height: 70vh;
+              background-color: #0d0e11; /* stays visible while the image loads */
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+            }
           </template>
 
           <h3 data-i18n="docs.background.whatTitle">What the library does to the element</h3>
@@ -254,8 +280,17 @@
             Backgrounds that change with media queries or <code>image-set()</code> keep working: after a viewport resize, every background host is re-read in one batch and the
             layers are updated if needed.
           </p>
+          <!-- prettier-ignore -->
           <template data-i18n-data-title="docs.background.responsiveSnippet" data-snippet data-lang="css" data-title="Different art for portrait screens">
-            .hero-background { background-image: url('/images/wide.webp'); } @media (max-aspect-ratio: 4 / 5) { .hero-background { background-image: url('/images/tall.webp'); } }
+            .hero-background {
+              background-image: url('/images/wide.webp');
+            }
+
+            @media (max-aspect-ratio: 4 / 5) {
+              .hero-background {
+                background-image: url('/images/tall.webp');
+              }
+            }
           </template>
           <div data-i18n="docs.background.callout" class="callout">
             <strong>Not supported:</strong> <code>background-attachment: fixed</code> (it fights the parallax transform). Multiple comma-separated backgrounds and gradients are
@@ -666,8 +701,13 @@
             <li>Give meaningful images a real <code>alt</code> text, and decorative ones <code>alt=""</code>, exactly as without the library.</li>
             <li>Large scales with long delays can be uncomfortable for people with vestibular disorders even without the OS setting; keep effects moderate.</li>
           </ul>
+          <!-- prettier-ignore -->
           <template data-i18n-data-title="docs.accessibility.snippet" data-snippet data-lang="css" data-title="Optional: respect the setting in your own CSS too">
-            @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+            @media (prefers-reduced-motion: reduce) {
+              * {
+                scroll-behavior: auto !important;
+              }
+            }
           </template>
         </section>
 
