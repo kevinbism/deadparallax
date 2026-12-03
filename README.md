@@ -28,15 +28,21 @@ starts moving as the page scrolls.
 2. Load it with a normal script tag:
 
    ```html
-   <script src="/js/deadparallax.min.js" defer></script>
+   <script
+     src="/js/deadparallax.min.js"
+     defer
+   ></script>
    ```
 
 3. Add the `deadparallax` class to an image inside a container that clips it:
 
    ```html
    <div style="overflow: hidden; height: 60vh">
-     <img src="/images/city.webp" class="deadparallax"
-       style="display: block; width: 100%; height: 100%; object-fit: cover">
+     <img
+       src="/images/city.webp"
+       class="deadparallax"
+       style="display: block; width: 100%; height: 100%; object-fit: cover"
+     />
    </div>
    ```
 
@@ -49,8 +55,11 @@ Any element that is not an `<img>` is treated as a background target. Its `backg
 element's content:
 
 ```html
-<section class="hero deadparallax" data-dp-orientation="horizontal"
-  style="background-image: url('/images/background.webp'); background-size: cover; min-height: 70vh">
+<section
+  class="hero deadparallax"
+  data-dp-orientation="horizontal"
+  style="background-image: url('/images/background.webp'); background-size: cover; min-height: 70vh"
+>
   <h1>Text and buttons here stay in place</h1>
 </section>
 ```
@@ -59,16 +68,22 @@ element's content:
 
 Every option is an optional `data-*` attribute on the element:
 
-| Attribute             | Values                                                 | Default    | What it does                                    |
-| --------------------- | ------------------------------------------------------ | ---------- | ----------------------------------------------- |
-| `data-dp-orientation` | `vertical`, `horizontal`                               | `vertical` | Direction in which the image moves.             |
+| Attribute             | Values                                                 | Default    | What it does                                                |
+| --------------------- | ------------------------------------------------------ | ---------- | ----------------------------------------------------------- |
+| `data-dp-orientation` | `vertical`, `horizontal`                               | `vertical` | Direction in which the image moves.                         |
 | `data-dp-scale`       | number greater than 1, up to 3                         | `1.4`      | How much the image is enlarged; sets the range of movement. |
-| `data-dp-delay`       | seconds, from 0 to 2                                   | `0`        | How long the image takes to catch up with the scroll. |
-| `data-dp-easing`      | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` | `ease-out` | Curve used while catching up (when a delay is set). |
+| `data-dp-delay`       | seconds, from 0 to 2                                   | `0`        | How long the image takes to catch up with the scroll.       |
+| `data-dp-easing`      | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` | `ease-out` | Curve used while catching up (when a delay is set).         |
 
 ```html
-<img src="/images/city.webp" class="deadparallax"
-  data-dp-orientation="vertical" data-dp-scale="1.25" data-dp-delay="0.15" data-dp-easing="ease-out">
+<img
+  src="/images/city.webp"
+  class="deadparallax"
+  data-dp-orientation="vertical"
+  data-dp-scale="1.25"
+  data-dp-delay="0.15"
+  data-dp-easing="ease-out"
+/>
 ```
 
 Numbers are written without units (`0.2`, not `0.2s`). Invalid values fall back to the default, and values above the
