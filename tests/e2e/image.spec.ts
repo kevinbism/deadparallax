@@ -90,9 +90,9 @@ test.describe('image targets', () => {
 
   test('attribute changes are applied live', async ({ page }) => {
     const v = page.locator('#v');
-    await v.evaluate((el) => el.setAttribute('data-scale', '2'));
+    await v.evaluate((el) => el.setAttribute('data-dp-scale', '2'));
     await expect.poll(async () => (await readTransform(v))!.s).toBe(2);
-    await v.evaluate((el) => el.setAttribute('data-orientation', 'horizontal'));
+    await v.evaluate((el) => el.setAttribute('data-dp-orientation', 'horizontal'));
     await expect.poll(async () => (await readTransform(v))!.y).toBe(0);
     await scrollToY(page, 100);
     await expect.poll(async () => (await readTransform(v))!.x).not.toBe(0);

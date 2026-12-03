@@ -8,13 +8,13 @@
 export type EasingName = 'linear' | 'ease' | 'ease-in' | 'ease-out' | 'ease-in-out';
 
 export interface Config {
-  /** `data-orientation="horizontal"` → movement on the X axis. */
+  /** `data-dp-orientation="horizontal"` → movement on the X axis. */
   horizontal: boolean;
-  /** `data-scale`: enlargement factor, > 1 and ≤ MAX_SCALE. */
+  /** `data-dp-scale`: enlargement factor, > 1 and ≤ MAX_SCALE. */
   scale: number;
-  /** `data-delay`: follow-through duration in seconds, 0 … MAX_DELAY. */
+  /** `data-dp-delay`: follow-through duration in seconds, 0 … MAX_DELAY. */
   delay: number;
-  /** `data-easing`: shape of the follow-through. */
+  /** `data-dp-easing`: shape of the follow-through. */
   easing: EasingName;
 }
 
@@ -25,7 +25,7 @@ export const MAX_SCALE = 3;
 export const MAX_DELAY = 2;
 
 /** The observed attribute names, in a stable order. */
-export const ATTRIBUTES = ['data-orientation', 'data-scale', 'data-delay', 'data-easing'];
+export const ATTRIBUTES = ['data-dp-orientation', 'data-dp-scale', 'data-dp-delay', 'data-dp-easing'];
 
 const EASINGS: readonly string[] = ['linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out'];
 
@@ -46,10 +46,10 @@ const keyword = (value: string | null): string => (value == null ? '' : value.tr
  * but not valid; absent attributes are never reported.
  */
 export const parseConfig = (get: (name: string) => string | null, warn?: (message: string) => void): Config => {
-  const orientation = keyword(get('data-orientation'));
-  const scale = toNumber(get('data-scale'));
-  const delay = toNumber(get('data-delay'));
-  const easing = keyword(get('data-easing'));
+  const orientation = keyword(get('data-dp-orientation'));
+  const scale = toNumber(get('data-dp-scale'));
+  const delay = toNumber(get('data-dp-delay'));
+  const easing = keyword(get('data-dp-easing'));
 
   const config: Config = {
     horizontal: orientation === 'horizontal',
@@ -65,10 +65,10 @@ export const parseConfig = (get: (name: string) => string | null, warn?: (messag
         warn(`DeadParallax: invalid ${name}="${value}" (expected ${expected}), using ${used}`);
       }
     };
-    check('data-orientation', orientation === 'vertical' || config.horizontal, 'vertical', 'vertical | horizontal');
-    check('data-scale', config.scale === scale, config.scale, `a number > 1 and <= ${MAX_SCALE}`);
-    check('data-delay', config.delay === delay, config.delay, `seconds from 0 to ${MAX_DELAY}, without unit`);
-    check('data-easing', config.easing === easing, config.easing, EASINGS.join(' | '));
+    check('data-dp-orientation', orientation === 'vertical' || config.horizontal, 'vertical', 'vertical | horizontal');
+    check('data-dp-scale', config.scale === scale, config.scale, `a number > 1 and <= ${MAX_SCALE}`);
+    check('data-dp-delay', config.delay === delay, config.delay, `seconds from 0 to ${MAX_DELAY}, without unit`);
+    check('data-dp-easing', config.easing === easing, config.easing, EASINGS.join(' | '));
   }
 
   return config;

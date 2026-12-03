@@ -10,7 +10,7 @@
 //   also smaller.
 // - Every output width is rasterised natively from the vector source (the SVG's
 //   width/height are set to the output size), never downscaled from a bitmap.
-// - Widths cover the on-screen size × data-scale × a 2x display: the parallax
+// - Widths cover the on-screen size × data-dp-scale × a 2x display: the parallax
 //   transform enlarges the image, so a "right-sized" file would still be upscaled.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';

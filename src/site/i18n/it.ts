@@ -57,7 +57,7 @@ export const it: Dictionary = {
   'demos.combos.eyebrow': '05 · Scala × delay',
   'demos.combos.title': 'Stessa immagine, tre personalità.',
   'demos.combos.lead':
-    '<code>data-scale</code> stabilisce quanto può spostarsi l’immagine; <code>data-delay</code> e <code>data-easing</code> come recupera la posizione. Scorri e fermati per sentire la differenza.',
+    '<code>data-dp-scale</code> stabilisce quanto può spostarsi l’immagine; <code>data-dp-delay</code> e <code>data-dp-easing</code> come recupera la posizione. Scorri e fermati per sentire la differenza.',
   'demos.combos.subtle': 'Leggero',
   'demos.combos.smooth': 'Morbido',
   'demos.combos.heavy': 'Pesante',
@@ -84,12 +84,12 @@ export const it: Dictionary = {
   'pg.scrollDown': '↓ Scorri dentro l’anteprima ↓',
   'pg.scrollUp': '↑ E torna su ↑',
   'pg.alt': 'Sole rosso a retino su uno skyline scuro',
-  'pg.orientation': 'Orientamento <code>data-orientation</code>',
+  'pg.orientation': 'Orientamento <code>data-dp-orientation</code>',
   'pg.vertical': 'Verticale',
   'pg.horizontal': 'Orizzontale',
-  'pg.scale': 'Scala <code>data-scale</code>',
-  'pg.delay': 'Delay <code>data-delay</code>',
-  'pg.easing': 'Easing <code>data-easing</code>',
+  'pg.scale': 'Scala <code>data-dp-scale</code>',
+  'pg.delay': 'Delay <code>data-dp-delay</code>',
+  'pg.easing': 'Easing <code>data-dp-easing</code>',
   'pg.hint': 'Ha effetto solo quando il delay è maggiore di 0.',
   'pg.reset': 'Ripristina i valori predefiniti',
   'pg.codeTitle': 'HTML generato — letto dall’elemento reale',
@@ -198,7 +198,7 @@ export const it: Dictionary = {
   'docs.background.callout':
     '<strong>Non supportato:</strong> <code>background-attachment: fixed</code> (entra in conflitto con il transform del parallax). Sfondi multipli separati da virgola e gradienti vengono copiati così come sono e si muovono insieme.',
 
-  'docs.orientation.title': 'Orientamento — <code>data-orientation</code>',
+  'docs.orientation.title': 'Orientamento — <code>data-dp-orientation</code>',
   'docs.orientation.text': 'Sceglie l’asse lungo cui si sposta l’immagine.',
   'docs.orientation.meta': `
             <div><dt>Valori</dt><dd>vertical · horizontal</dd></div>
@@ -211,7 +211,7 @@ export const it: Dictionary = {
           `,
   'docs.orientation.case': 'I valori non distinguono maiuscole e minuscole, e gli spazi attorno vengono ignorati.',
 
-  'docs.scale.title': 'Scala — <code>data-scale</code>',
+  'docs.scale.title': 'Scala — <code>data-dp-scale</code>',
   'docs.scale.text': 'Ingrandisce l’immagine. La dimensione in più è lo spazio in cui l’immagine può muoversi senza scoprire un bordo.',
   'docs.scale.meta': `
             <div><dt>Valori</dt><dd>numero &gt; 1 (max 3)</dd></div>
@@ -219,7 +219,7 @@ export const it: Dictionary = {
             <div class="attr-meta__invalid"><dt>Valore non valido</dt><dd>"1.5x" → 1.4 · "5" → 3</dd><dd class="attr-meta__note">Al suo posto viene usato il valore predefinito; sopra 3 il valore viene limitato a 3. In entrambi i casi compare un avviso in console.</dd></div>
           `,
   'docs.scale.travel':
-    'L’immagine si sposta di <code>±(scale − 1) × size / 2</code> pixel, dove <em>size</em> è l’altezza (verticale) o la larghezza (orizzontale) dell’immagine. Un’immagine alta 500&nbsp;px con <code>data-scale="1.2"</code> si sposta di 50&nbsp;px in ciascuna direzione mentre attraversa il viewport. I valori sono numeri semplici: <code>"1.5"</code> è valido, <code>"1.5x"</code> e <code>"150%"</code> no.',
+    'L’immagine si sposta di <code>±(scale − 1) × size / 2</code> pixel, dove <em>size</em> è l’altezza (verticale) o la larghezza (orizzontale) dell’immagine. Un’immagine alta 500&nbsp;px con <code>data-dp-scale="1.2"</code> si sposta di 50&nbsp;px in ciascuna direzione mentre attraversa il viewport. I valori sono numeri semplici: <code>"1.5"</code> è valido, <code>"1.5x"</code> e <code>"150%"</code> no.',
   'docs.scale.table': `<thead><tr><th>Valore</th><th>Effetto</th></tr></thead>
               <tbody>
                 <tr><td>1.05 – 1.15</td><td>Appena percettibile; adatto a grandi immagini hero e pagine ricche di testo.</td></tr>
@@ -228,7 +228,7 @@ export const it: Dictionary = {
               </tbody>
             `,
 
-  'docs.delay.title': 'Delay — <code>data-delay</code>',
+  'docs.delay.title': 'Delay — <code>data-dp-delay</code>',
   'docs.delay.text': 'Aggiunge inerzia: invece di seguire esattamente la posizione dello scroll, l’immagine scivola dietro di essa.',
   'docs.delay.meta': `
             <div><dt>Valori</dt><dd>secondi, 0 – 2</dd></div>
@@ -243,8 +243,8 @@ export const it: Dictionary = {
   'docs.delay.timing':
     'Il movimento è calcolato dai timestamp, non dal numero di frame, quindi l’immagine si muove in modo identico su schermi a 60, 120 e 144&nbsp;Hz e arriva esattamente a destinazione <em>delay</em> secondi dopo l’ultimo movimento dello scroll.',
 
-  'docs.easing.title': 'Easing — <code>data-easing</code>',
-  'docs.easing.text': 'Dà forma all’inerzia quando <code>data-delay</code> è maggiore di 0. Non ha effetto quando il delay è 0.',
+  'docs.easing.title': 'Easing — <code>data-dp-easing</code>',
+  'docs.easing.text': 'Dà forma all’inerzia quando <code>data-dp-delay</code> è maggiore di 0. Non ha effetto quando il delay è 0.',
   'docs.easing.meta': `
             <div><dt>Valori</dt><dd>linear · ease · ease-in · ease-out · ease-in-out</dd></div>
             <div><dt>Predefinito</dt><dd>ease-out</dd></div>
@@ -283,7 +283,7 @@ export const it: Dictionary = {
           `,
   'docs.performance.tipsTitle': 'Consigli per chi scrive le pagine',
   'docs.performance.tips': `
-            <li>Servi le immagini alla dimensione con cui vengono mostrate (<code>srcset</code>/<code>sizes</code>), più l’extra dovuto a <code>data-scale</code>.</li>
+            <li>Servi le immagini alla dimensione con cui vengono mostrate (<code>srcset</code>/<code>sizes</code>), più l’extra dovuto a <code>data-dp-scale</code>.</li>
             <li>Preferisci scale moderate: una scala più grande significa una texture più grande da comporre.</li>
             <li>Dai ai contenitori una dimensione fissa o un aspect ratio per evitare spostamenti del layout mentre le immagini si caricano.</li>
           `,
@@ -322,7 +322,7 @@ export const it: Dictionary = {
             <li>Verifica che la classe sia esattamente <code>deadparallax</code> e che l’URL dello script si carichi (pannello Rete).</li>
             <li>Controlla l’impostazione di movimento ridotto del sistema operativo — quando è attiva la libreria resta ferma di proposito.</li>
             <li>Gli elementi aggiunti alla pagina dopo il caricamento non vengono animati. Inseriscili nell’HTML iniziale.</li>
-            <li>Un elemento la cui immagine riempie esattamente il box ma ha <code>data-scale</code> vicino a 1 non ha quasi spazio per muoversi.</li>
+            <li>Un elemento la cui immagine riempie esattamente il box ma ha <code>data-dp-scale</code> vicino a 1 non ha quasi spazio per muoversi.</li>
           `,
   'docs.troubleshooting.invalidTitle': 'Un attributo sembra non avere effetto',
   'docs.troubleshooting.invalidText': `

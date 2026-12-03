@@ -49,7 +49,7 @@ Any element that is not an `<img>` is treated as a background target. Its `backg
 element's content:
 
 ```html
-<section class="hero deadparallax" data-orientation="horizontal"
+<section class="hero deadparallax" data-dp-orientation="horizontal"
   style="background-image: url('/images/background.webp'); background-size: cover; min-height: 70vh">
   <h1>Text and buttons here stay in place</h1>
 </section>
@@ -59,16 +59,16 @@ element's content:
 
 Every option is an optional `data-*` attribute on the element:
 
-| Attribute          | Values                                                 | Default    | What it does                                    |
-| ------------------ | ------------------------------------------------------ | ---------- | ----------------------------------------------- |
-| `data-orientation` | `vertical`, `horizontal`                               | `vertical` | Direction in which the image moves.             |
-| `data-scale`       | number greater than 1, up to 3                         | `1.4`      | How much the image is enlarged; sets the range of movement. |
-| `data-delay`       | seconds, from 0 to 2                                   | `0`        | How long the image takes to catch up with the scroll. |
-| `data-easing`      | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` | `ease-out` | Curve used while catching up (when a delay is set). |
+| Attribute             | Values                                                 | Default    | What it does                                    |
+| --------------------- | ------------------------------------------------------ | ---------- | ----------------------------------------------- |
+| `data-dp-orientation` | `vertical`, `horizontal`                               | `vertical` | Direction in which the image moves.             |
+| `data-dp-scale`       | number greater than 1, up to 3                         | `1.4`      | How much the image is enlarged; sets the range of movement. |
+| `data-dp-delay`       | seconds, from 0 to 2                                   | `0`        | How long the image takes to catch up with the scroll. |
+| `data-dp-easing`      | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` | `ease-out` | Curve used while catching up (when a delay is set). |
 
 ```html
 <img src="/images/city.webp" alt="" class="deadparallax"
-  data-orientation="vertical" data-scale="1.25" data-delay="0.15" data-easing="ease-out">
+  data-dp-orientation="vertical" data-dp-scale="1.25" data-dp-delay="0.15" data-dp-easing="ease-out">
 ```
 
 Numbers are written without units (`0.2`, not `0.2s`). Invalid values fall back to the default, and values above the

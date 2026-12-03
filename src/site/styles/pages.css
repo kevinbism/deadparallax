@@ -16,7 +16,7 @@
   min-height: min(88vh, 820px);
   padding-block: var(--space-9) var(--space-10);
   background: var(--color-bg) url('../assets/art/hero-2400.webp') 68% center / cover no-repeat;
-  /* Cover × data-scale × device density: the 1x file is already 2400 px wide. */
+  /* Cover × data-dp-scale × device density: the 1x file is already 2400 px wide. */
   background-image: image-set(url('../assets/art/hero-2400.webp') 1x, url('../assets/art/hero-3840.webp') 2x);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%);
 }
@@ -31,13 +31,13 @@
 /*
  * No zoom jump on load. DeadParallax is a deferred script, so the browser can paint the
  * hero before it runs; the library then moves the background onto a layer enlarged by
- * data-scale, and writes that scale only on its first animation frame. Until then:
+ * data-dp-scale, and writes that scale only on its first animation frame. Until then:
  *  - before the layer exists, the host shows its background through an already-scaled
  *    ::before (size 0 hides the host's own copy; the library reads the real values later,
  *    once the layer is in, when this rule no longer matches);
  *  - once the layer exists, a stylesheet scale holds until the library's inline transform
  *    replaces it.
- * Keep --hero-scale equal to the hero's data-scale. Reduced motion: no scaling at all,
+ * Keep --hero-scale equal to the hero's data-dp-scale. Reduced motion: no scaling at all,
  * matching the library.
  */
 @media (prefers-reduced-motion: no-preference) {

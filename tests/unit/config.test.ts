@@ -26,15 +26,15 @@ describe('parseConfig', () => {
   it('reads every valid attribute', () => {
     expect(
       parse({
-        'data-orientation': 'horizontal',
-        'data-scale': '1.35',
-        'data-delay': '0.25',
-        'data-easing': 'ease-in-out',
+        'data-dp-orientation': 'horizontal',
+        'data-dp-scale': '1.35',
+        'data-dp-delay': '0.25',
+        'data-dp-easing': 'ease-in-out',
       }),
     ).toEqual({ horizontal: true, scale: 1.35, delay: 0.25, easing: 'ease-in-out' });
   });
 
-  describe('data-orientation', () => {
+  describe('data-dp-orientation', () => {
     it.each([
       ['vertical', false],
       ['horizontal', true],
@@ -44,11 +44,11 @@ describe('parseConfig', () => {
       ['', false],
       ['x', false],
     ])('%j → horizontal=%s', (value, expected) => {
-      expect(parse({ 'data-orientation': value }).horizontal).toBe(expected);
+      expect(parse({ 'data-dp-orientation': value }).horizontal).toBe(expected);
     });
   });
 
-  describe('data-scale', () => {
+  describe('data-dp-scale', () => {
     it.each([
       ['1.5', 1.5],
       [' 2 ', 2],
@@ -67,11 +67,11 @@ describe('parseConfig', () => {
       ['1.2x', DEFAULT_SCALE],
       ['NaN', DEFAULT_SCALE],
     ])('%j → %s', (value, expected) => {
-      expect(parse({ 'data-scale': value }).scale).toBe(expected);
+      expect(parse({ 'data-dp-scale': value }).scale).toBe(expected);
     });
   });
 
-  describe('data-delay', () => {
+  describe('data-dp-delay', () => {
     it.each([
       ['0', 0],
       ['0.15', 0.15],
@@ -86,13 +86,13 @@ describe('parseConfig', () => {
       ['fast', 0],
       ['Infinity', 0],
     ])('%j → %s', (value, expected) => {
-      expect(parse({ 'data-delay': value }).delay).toBe(expected);
+      expect(parse({ 'data-dp-delay': value }).delay).toBe(expected);
     });
   });
 
-  describe('data-easing', () => {
+  describe('data-dp-easing', () => {
     it.each(['linear', 'ease', 'ease-in', 'ease-out', 'ease-in-out'])('accepts %s', (name) => {
-      expect(parse({ 'data-easing': name }).easing).toBe(name);
+      expect(parse({ 'data-dp-easing': name }).easing).toBe(name);
     });
 
     it.each([
@@ -102,7 +102,7 @@ describe('parseConfig', () => {
       ['cubic-bezier(0,0,1,1)', DEFAULT_EASING],
       ['', DEFAULT_EASING],
     ])('%j → %s', (value, expected) => {
-      expect(parse({ 'data-easing': value }).easing).toBe(expected);
+      expect(parse({ 'data-dp-easing': value }).easing).toBe(expected);
     });
   });
 
@@ -117,45 +117,45 @@ describe('parseConfig', () => {
       expect(warnings({})).toEqual([]);
       expect(
         warnings({
-          'data-orientation': ' Vertical ',
-          'data-scale': '3',
-          'data-delay': '0',
-          'data-easing': ' EASE-IN ',
+          'data-dp-orientation': ' Vertical ',
+          'data-dp-scale': '3',
+          'data-dp-delay': '0',
+          'data-dp-easing': ' EASE-IN ',
         }),
       ).toEqual([]);
-      expect(warnings({ 'data-orientation': 'horizontal', 'data-scale': '1.01', 'data-delay': '2' })).toEqual([]);
+      expect(warnings({ 'data-dp-orientation': 'horizontal', 'data-dp-scale': '1.01', 'data-dp-delay': '2' })).toEqual([]);
     });
 
     it('names the value, the accepted values and the value used', () => {
-      expect(warnings({ 'data-easing': 'mango' })).toEqual([
-        'DeadParallax: invalid data-easing="mango" (expected linear | ease | ease-in | ease-out | ease-in-out), using ease-out',
+      expect(warnings({ 'data-dp-easing': 'mango' })).toEqual([
+        'DeadParallax: invalid data-dp-easing="mango" (expected linear | ease | ease-in | ease-out | ease-in-out), using ease-out',
       ]);
-      expect(warnings({ 'data-orientation': 'diagonal' })).toEqual([
-        'DeadParallax: invalid data-orientation="diagonal" (expected vertical | horizontal), using vertical',
+      expect(warnings({ 'data-dp-orientation': 'diagonal' })).toEqual([
+        'DeadParallax: invalid data-dp-orientation="diagonal" (expected vertical | horizontal), using vertical',
       ]);
-      expect(warnings({ 'data-scale': '5' })).toEqual([
-        'DeadParallax: invalid data-scale="5" (expected a number > 1 and <= 3), using 3',
+      expect(warnings({ 'data-dp-scale': '5' })).toEqual([
+        'DeadParallax: invalid data-dp-scale="5" (expected a number > 1 and <= 3), using 3',
       ]);
-      expect(warnings({ 'data-delay': '0.2s' })).toEqual([
-        'DeadParallax: invalid data-delay="0.2s" (expected seconds from 0 to 2, without unit), using 0',
+      expect(warnings({ 'data-dp-delay': '0.2s' })).toEqual([
+        'DeadParallax: invalid data-dp-delay="0.2s" (expected seconds from 0 to 2, without unit), using 0',
       ]);
     });
 
     it.each([
-      ['data-orientation', ''],
-      ['data-scale', '1'],
-      ['data-scale', ''],
-      ['data-scale', 'abc'],
-      ['data-delay', '-1'],
-      ['data-delay', '10'],
-      ['data-delay', '150ms'],
-      ['data-easing', 'cubic-bezier(0,0,1,1)'],
+      ['data-dp-orientation', ''],
+      ['data-dp-scale', '1'],
+      ['data-dp-scale', ''],
+      ['data-dp-scale', 'abc'],
+      ['data-dp-delay', '-1'],
+      ['data-dp-delay', '10'],
+      ['data-dp-delay', '150ms'],
+      ['data-dp-easing', 'cubic-bezier(0,0,1,1)'],
     ])('reports %s=%j', (name, value) => {
       expect(warnings({ [name]: value })).toHaveLength(1);
     });
 
     it('reports each invalid attribute separately', () => {
-      expect(warnings({ 'data-scale': 'big', 'data-easing': 'bounce' })).toHaveLength(2);
+      expect(warnings({ 'data-dp-scale': 'big', 'data-dp-easing': 'bounce' })).toHaveLength(2);
     });
   });
 });

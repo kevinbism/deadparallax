@@ -91,7 +91,7 @@
     </header>
 
     <!-- Hero: itself a CSS-background parallax element. -->
-    <section class="hero deadparallax" data-scale="1.25" data-delay="0.2" data-easing="ease-out" aria-labelledby="hero-title">
+    <section class="hero deadparallax" data-dp-scale="1.25" data-dp-delay="0.2" data-dp-easing="ease-out" aria-labelledby="hero-title">
       <div class="wrap hero__inner">
         <div class="hero__copy">
           <p class="badge badge--accent">
@@ -113,7 +113,7 @@
             <script src="/deadparallax.min.js" defer></script>
 
             <div class="frame">
-              <img src="/images/city.webp" alt="image" class="deadparallax" data-orientation="vertical" data-scale="1.25" data-delay="0.15" data-easing="ease-out" />
+              <img src="/images/city.webp" alt="image" class="deadparallax" data-dp-orientation="vertical" data-dp-scale="1.25" data-dp-delay="0.15" data-dp-easing="ease-out" />
             </div>
           </template>
         </div>
@@ -139,7 +139,7 @@
                 to move faster than the content around it.
               </p>
               <ul data-i18n-aria-label="common.attrsUsed" class="chips" aria-label="Attributes used">
-                <li class="chip"><b>data-scale</b>="1.3"</li>
+                <li class="chip"><b>data-dp-scale</b>="1.3"</li>
               </ul>
             </div>
             <div class="frame demo__frame">
@@ -154,8 +154,8 @@
                 alt="Stylised night skyline under a red halftone sky"
                 loading="lazy"
                 decoding="async"
-                data-scale="1.3"
-                data-delay="0.5"
+                data-dp-scale="1.3"
+                data-dp-delay="0.5"
               />
             </div>
           </article>
@@ -168,9 +168,9 @@
                 Same vertical page scroll, different axis: the image slides sideways. The page itself never scrolls horizontally.
               </p>
               <ul data-i18n-aria-label="common.attrsUsed" class="chips" aria-label="Attributes used">
-                <li class="chip"><b>data-orientation</b>="horizontal"</li>
-                <li class="chip"><b>data-scale</b>="1.35"</li>
-                <li class="chip"><b>data-delay</b>="0.1"</li>
+                <li class="chip"><b>data-dp-orientation</b>="horizontal"</li>
+                <li class="chip"><b>data-dp-scale</b>="1.35"</li>
+                <li class="chip"><b>data-dp-delay</b>="0.1"</li>
               </ul>
             </div>
             <div class="frame frame--wide demo__frame">
@@ -185,16 +185,16 @@
                 alt="Panorama of layered ridges and red halftone moons"
                 loading="lazy"
                 decoding="async"
-                data-orientation="horizontal"
-                data-scale="1.35"
-                data-delay="0.1"
+                data-dp-orientation="horizontal"
+                data-dp-scale="1.35"
+                data-dp-delay="0.1"
               />
             </div>
           </article>
         </div>
       </section>
 
-      <section class="bg-demo deadparallax" data-scale="1.3" data-delay="0.25" data-easing="ease-in-out" aria-labelledby="bg-title">
+      <section class="bg-demo deadparallax" data-dp-scale="1.3" data-dp-delay="0.25" data-dp-easing="ease-in-out" aria-labelledby="bg-title">
         <div class="wrap">
           <div class="card bg-demo__card">
             <span data-i18n="demos.bg.tag" class="tag">03 · CSS background</span>
@@ -204,9 +204,9 @@
               the text and the button stay exactly where the layout put them. Portrait screens get a different image through a media query, and the layer follows.
             </p>
             <ul data-i18n-aria-label="common.attrsUsed" class="chips" aria-label="Attributes used">
-              <li class="chip"><b>data-scale</b>="1.3"</li>
-              <li class="chip"><b>data-delay</b>="0.25"</li>
-              <li class="chip"><b>data-easing</b>="ease-in-out"</li>
+              <li class="chip"><b>data-dp-scale</b>="1.3"</li>
+              <li class="chip"><b>data-dp-delay</b>="0.25"</li>
+              <li class="chip"><b>data-dp-easing</b>="ease-in-out"</li>
             </ul>
             <a data-i18n="demos.bg.link" class="btn btn--sm" href="./docs/#background">How background mode works</a>
           </div>
@@ -235,7 +235,7 @@
                 alt=""
                 loading="lazy"
                 decoding="async"
-                data-scale="1.2"
+                data-dp-scale="1.2"
               />
               <figcaption class="frame__chips">
                 <ul class="chips">
@@ -254,9 +254,9 @@
                 alt=""
                 loading="lazy"
                 decoding="async"
-                data-orientation="horizontal"
-                data-scale="1.3"
-                data-delay="0.2"
+                data-dp-orientation="horizontal"
+                data-dp-scale="1.3"
+                data-dp-delay="0.2"
               />
               <figcaption class="frame__chips">
                 <ul class="chips">
@@ -277,9 +277,9 @@
                 alt=""
                 loading="lazy"
                 decoding="async"
-                data-scale="1.5"
-                data-delay="0.4"
-                data-easing="ease-in-out"
+                data-dp-scale="1.5"
+                data-dp-delay="0.4"
+                data-dp-easing="ease-in-out"
               />
               <figcaption class="frame__chips">
                 <ul class="chips">
@@ -300,8 +300,8 @@
                 alt=""
                 loading="lazy"
                 decoding="async"
-                data-orientation="horizontal"
-                data-scale="1.15"
+                data-dp-orientation="horizontal"
+                data-dp-scale="1.15"
               />
               <figcaption class="frame__chips">
                 <ul class="chips">
@@ -321,9 +321,9 @@
                 alt=""
                 loading="lazy"
                 decoding="async"
-                data-scale="1.35"
-                data-delay="0.8"
-                data-easing="linear"
+                data-dp-scale="1.35"
+                data-dp-delay="0.8"
+                data-dp-easing="linear"
               />
               <figcaption class="frame__chips">
                 <ul class="chips">
@@ -344,10 +344,10 @@
                 alt=""
                 loading="lazy"
                 decoding="async"
-                data-orientation="horizontal"
-                data-scale="1.6"
-                data-delay="0.15"
-                data-easing="ease"
+                data-dp-orientation="horizontal"
+                data-dp-scale="1.6"
+                data-dp-delay="0.15"
+                data-dp-easing="ease"
               />
               <figcaption class="frame__chips">
                 <ul class="chips">
@@ -364,7 +364,7 @@
             <p data-i18n="demos.combos.eyebrow" class="eyebrow">05 · Scale × delay</p>
             <h2 data-i18n="demos.combos.title">Same image, three personalities.</h2>
             <p data-i18n="demos.combos.lead" class="lead">
-              <code>data-scale</code> sets how far the image can travel; <code>data-delay</code> and <code>data-easing</code> set how it catches up. Scroll and stop to feel the
+              <code>data-dp-scale</code> sets how far the image can travel; <code>data-dp-delay</code> and <code>data-dp-easing</code> set how it catches up. Scroll and stop to feel the
               difference.
             </p>
           </div>
@@ -381,7 +381,7 @@
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  data-scale="1.1"
+                  data-dp-scale="1.1"
                 />
               </div>
               <figcaption>
@@ -404,9 +404,9 @@
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  data-scale="1.3"
-                  data-delay="0.4"
-                  data-easing="ease-out"
+                  data-dp-scale="1.3"
+                  data-dp-delay="0.4"
+                  data-dp-easing="ease-out"
                 />
               </div>
               <figcaption>
@@ -430,9 +430,9 @@
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  data-scale="1.6"
-                  data-delay="1"
-                  data-easing="ease-in-out"
+                  data-dp-scale="1.6"
+                  data-dp-delay="1"
+                  data-dp-easing="ease-in-out"
                 />
               </div>
               <figcaption>
@@ -522,10 +522,10 @@
                     alt="Red halftone sun over a dark skyline"
                     loading="lazy"
                     decoding="async"
-                    data-orientation="vertical"
-                    data-scale="1.4"
-                    data-delay="0"
-                    data-easing="ease-out"
+                    data-dp-orientation="vertical"
+                    data-dp-scale="1.4"
+                    data-dp-delay="0"
+                    data-dp-easing="ease-out"
                   />
                 </div>
                 <div data-i18n="pg.scrollUp" class="playground__spacer playground__spacer--end" aria-hidden="true">↑ And back up ↑</div>
@@ -535,7 +535,7 @@
             <div>
               <form class="card playground__controls" id="pg-form">
                 <fieldset class="field">
-                  <legend data-i18n="pg.orientation" class="field__label">Orientation <code>data-orientation</code></legend>
+                  <legend data-i18n="pg.orientation" class="field__label">Orientation <code>data-dp-orientation</code></legend>
                   <div class="segmented">
                     <label><input type="radio" name="orientation" value="vertical" checked /><span data-i18n="pg.vertical">Vertical</span></label>
                     <label><input type="radio" name="orientation" value="horizontal" /><span data-i18n="pg.horizontal">Horizontal</span></label>
@@ -544,7 +544,7 @@
 
                 <div class="field">
                   <label class="field__label" for="pg-scale">
-                    <span data-i18n="pg.scale">Scale <code>data-scale</code></span>
+                    <span data-i18n="pg.scale">Scale <code>data-dp-scale</code></span>
                     <output for="pg-scale">1.4×</output>
                   </label>
                   <input type="range" id="pg-scale" name="scale" min="1.05" max="2" step="0.05" value="1.4" />
@@ -552,7 +552,7 @@
 
                 <div class="field">
                   <label class="field__label" for="pg-delay">
-                    <span data-i18n="pg.delay">Delay <code>data-delay</code></span>
+                    <span data-i18n="pg.delay">Delay <code>data-dp-delay</code></span>
                     <output for="pg-delay">0 s</output>
                   </label>
                   <input type="range" id="pg-delay" name="delay" min="0" max="1.5" step="0.05" value="0" />
@@ -560,7 +560,7 @@
 
                 <div class="field">
                   <label class="field__label" for="pg-easing"
-                    ><span data-i18n="pg.easing">Easing <code>data-easing</code></span></label
+                    ><span data-i18n="pg.easing">Easing <code>data-dp-easing</code></span></label
                   >
                   <select class="select" id="pg-easing" name="easing" aria-describedby="pg-easing-hint">
                     <option value="linear">linear</option>
@@ -619,7 +619,7 @@
               <p data-i18n="install.markup.text" class="muted">Add the class. Attributes are optional — the defaults are sensible.</p>
               <template data-snippet data-lang="html" data-title="index.html">
                 <div class="frame">
-                  <img src="/images/city.webp" alt="" class="deadparallax" data-scale="1.25" />
+                  <img src="/images/city.webp" alt="" class="deadparallax" data-dp-scale="1.25" />
                 </div>
               </template>
             </div>
