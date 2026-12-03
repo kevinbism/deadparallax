@@ -25,13 +25,25 @@ export interface Item {
   inline: string;
   /** Background mode: signature of the background copied to the layer. */
   bg: string;
+  /** Invalid-attribute warnings already printed for this element. */
+  warned: Set<string>;
 }
 
 const BACKGROUND = ['backgroundImage', 'backgroundSize', 'backgroundPosition', 'backgroundRepeat'] as const;
 
 /** (Re)read the data attributes. Called at startup and when an attribute changes. */
 export const readConfig = (item: Item): void => {
-  item.cfg = parseConfig((name) => item.el.getAttribute(name));
+  // Each distinct invalid value is reported once per element, so live
+  // reconfiguration of another attribute does not repeat the warning.
+  item.cfg = parseConfig(
+    (name) => item.el.getAttribute(name),
+    (message) => {
+      if (!item.warned.has(message)) {
+        item.warned.add(message);
+        console.warn(message, item.el);
+      }
+    },
+  );
   item.ease = EASINGS[item.cfg.easing];
   item.snap = true;
 };
@@ -69,6 +81,7 @@ export const createItem = (el: HTMLElement): Item => {
     t: 0,
     inline: el.style.backgroundImage,
     bg: '',
+    warned: new Set(),
   };
   readConfig(item);
   return item;

@@ -105,4 +105,57 @@ describe('parseConfig', () => {
       expect(parse({ 'data-easing': value }).easing).toBe(expected);
     });
   });
+
+  describe('warnings', () => {
+    const warnings = (attrs: Record<string, string>): string[] => {
+      const messages: string[] = [];
+      parseConfig((name) => attrs[name] ?? null, (message) => messages.push(message));
+      return messages;
+    };
+
+    it('reports nothing for absent or valid attributes', () => {
+      expect(warnings({})).toEqual([]);
+      expect(
+        warnings({
+          'data-orientation': ' Vertical ',
+          'data-scale': '3',
+          'data-delay': '0',
+          'data-easing': ' EASE-IN ',
+        }),
+      ).toEqual([]);
+      expect(warnings({ 'data-orientation': 'horizontal', 'data-scale': '1.01', 'data-delay': '2' })).toEqual([]);
+    });
+
+    it('names the value, the accepted values and the value used', () => {
+      expect(warnings({ 'data-easing': 'mango' })).toEqual([
+        'DeadParallax: invalid data-easing="mango" (expected linear | ease | ease-in | ease-out | ease-in-out), using ease-out',
+      ]);
+      expect(warnings({ 'data-orientation': 'diagonal' })).toEqual([
+        'DeadParallax: invalid data-orientation="diagonal" (expected vertical | horizontal), using vertical',
+      ]);
+      expect(warnings({ 'data-scale': '5' })).toEqual([
+        'DeadParallax: invalid data-scale="5" (expected a number > 1 and <= 3), using 3',
+      ]);
+      expect(warnings({ 'data-delay': '0.2s' })).toEqual([
+        'DeadParallax: invalid data-delay="0.2s" (expected seconds from 0 to 2, without unit), using 0',
+      ]);
+    });
+
+    it.each([
+      ['data-orientation', ''],
+      ['data-scale', '1'],
+      ['data-scale', ''],
+      ['data-scale', 'abc'],
+      ['data-delay', '-1'],
+      ['data-delay', '10'],
+      ['data-delay', '150ms'],
+      ['data-easing', 'cubic-bezier(0,0,1,1)'],
+    ])('reports %s=%j', (name, value) => {
+      expect(warnings({ [name]: value })).toHaveLength(1);
+    });
+
+    it('reports each invalid attribute separately', () => {
+      expect(warnings({ 'data-scale': 'big', 'data-easing': 'bounce' })).toHaveLength(2);
+    });
+  });
 });

@@ -40,16 +40,36 @@ const keyword = (value: string | null): string => (value == null ? '' : value.tr
 /**
  * Parse a configuration from an attribute getter (usually
  * `name => element.getAttribute(name)`). Pure: no DOM access of its own.
+ *
+ * Invalid or out-of-range values fall back to the default (or are clamped).
+ * When `warn` is given, it receives one message per attribute that is present
+ * but not valid; absent attributes are never reported.
  */
-export const parseConfig = (get: (name: string) => string | null): Config => {
+export const parseConfig = (get: (name: string) => string | null, warn?: (message: string) => void): Config => {
+  const orientation = keyword(get('data-orientation'));
   const scale = toNumber(get('data-scale'));
   const delay = toNumber(get('data-delay'));
   const easing = keyword(get('data-easing'));
 
-  return {
-    horizontal: keyword(get('data-orientation')) === 'horizontal',
+  const config: Config = {
+    horizontal: orientation === 'horizontal',
     scale: Number.isFinite(scale) && scale > 1 ? Math.min(scale, MAX_SCALE) : DEFAULT_SCALE,
     delay: Number.isFinite(delay) && delay > 0 ? Math.min(delay, MAX_DELAY) : DEFAULT_DELAY,
     easing: EASINGS.indexOf(easing) < 0 ? DEFAULT_EASING : (easing as EasingName),
   };
+
+  if (warn) {
+    const check = (name: string, valid: boolean, used: string | number, expected: string): void => {
+      const value = get(name);
+      if (value != null && !valid) {
+        warn(`DeadParallax: invalid ${name}="${value}" (expected ${expected}), using ${used}`);
+      }
+    };
+    check('data-orientation', orientation === 'vertical' || config.horizontal, 'vertical', 'vertical | horizontal');
+    check('data-scale', config.scale === scale, config.scale, `a number > 1 and <= ${MAX_SCALE}`);
+    check('data-delay', config.delay === delay, config.delay, `seconds from 0 to ${MAX_DELAY}, without unit`);
+    check('data-easing', config.easing === easing, config.easing, EASINGS.join(' | '));
+  }
+
+  return config;
 };

@@ -72,7 +72,8 @@ Every option is an optional `data-*` attribute on the element:
 ```
 
 Numbers are written without units (`0.2`, not `0.2s`). Invalid values fall back to the default, and values above the
-maximum are capped. Attributes can be changed at any time and the new values apply immediately.
+maximum are capped; either way the page keeps working and the browser console shows a warning with the accepted values,
+once per element and value. Attributes can be changed at any time and the new values apply immediately.
 
 Good to know: elements are collected once, when the library starts. Elements added to the page later (for example by a
 client-side router) are not picked up.

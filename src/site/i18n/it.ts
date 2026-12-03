@@ -324,6 +324,11 @@ export const it: Dictionary = {
             <li>Gli elementi aggiunti alla pagina dopo il caricamento non vengono animati. Inseriscili nell’HTML iniziale.</li>
             <li>Un elemento la cui immagine riempie esattamente il box ma ha <code>data-scale</code> vicino a 1 non ha quasi spazio per muoversi.</li>
           `,
+  'docs.troubleshooting.invalidTitle': 'Un attributo sembra non avere effetto',
+  'docs.troubleshooting.invalidText': `
+            Apri la console del browser. Un valore non valido o fuori intervallo viene sostituito dal default (o limitato al massimo) e segnalato una volta per elemento e
+            valore, insieme ai valori ammessi e al valore usato al suo posto:
+          `,
   'docs.troubleshooting.jitterTitle': 'L’immagine salta o trema',
   'docs.troubleshooting.jitterText':
     'Rimuovi qualsiasi <code>transform</code>, <code>translate</code>, <code>scale</code> o <code>transition</code> impostato direttamente sull’<code>&lt;img&gt;</code>; la libreria scrive il transform a ogni frame.',

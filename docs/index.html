@@ -726,6 +726,16 @@
             <li>An element whose image fills its box exactly but has <code>data-scale</code> close to 1 has almost no room to move.</li>
           </ul>
 
+          <h3 data-i18n="docs.troubleshooting.invalidTitle">An attribute seems to have no effect</h3>
+          <p data-i18n="docs.troubleshooting.invalidText">
+            Open the browser console. An invalid or out-of-range value is replaced by the default (or capped) and reported once per element and value, with the accepted
+            values and the value used instead:
+          </p>
+          <!-- prettier-ignore -->
+          <template data-snippet data-lang="text" data-title="Console">
+            DeadParallax: invalid data-easing="mango" (expected linear | ease | ease-in | ease-out | ease-in-out), using ease-out
+          </template>
+
           <h3 data-i18n="docs.troubleshooting.jitterTitle">The image jumps or jitters</h3>
           <p data-i18n="docs.troubleshooting.jitterText">
             Remove any <code>transform</code>, <code>translate</code>, <code>scale</code> or <code>transition</code> set on the <code>&lt;img&gt;</code> itself; the library writes
