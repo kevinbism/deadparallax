@@ -34,7 +34,6 @@ export const setupPlayground = (): void => {
       '<div class="parallax-frame">',
       '  <img',
       '    src="/images/example.webp"',
-      `    alt="${target.alt}"`,
       '    class="deadparallax"',
       ...ATTRIBUTES.map((name) => `    ${name}="${target.getAttribute(name) ?? ''}"`),
       '  >',

@@ -35,7 +35,7 @@ starts moving as the page scrolls.
 
    ```html
    <div style="overflow: hidden; height: 60vh">
-     <img src="/images/city.webp" alt="" class="deadparallax"
+     <img src="/images/city.webp" class="deadparallax"
        style="display: block; width: 100%; height: 100%; object-fit: cover">
    </div>
    ```
@@ -67,7 +67,7 @@ Every option is an optional `data-*` attribute on the element:
 | `data-dp-easing`      | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` | `ease-out` | Curve used while catching up (when a delay is set). |
 
 ```html
-<img src="/images/city.webp" alt="" class="deadparallax"
+<img src="/images/city.webp" class="deadparallax"
   data-dp-orientation="vertical" data-dp-scale="1.25" data-dp-delay="0.15" data-dp-easing="ease-out">
 ```
 
