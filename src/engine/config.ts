@@ -18,7 +18,7 @@ export interface Config {
   easing: EasingName;
 }
 
-export const DEFAULT_SCALE = 1.2;
+export const DEFAULT_SCALE = 1.4;
 export const DEFAULT_DELAY = 0;
 export const DEFAULT_EASING: EasingName = 'ease-out';
 export const MAX_SCALE = 3;

@@ -11,7 +11,7 @@ const ATTRIBUTES = ['data-orientation', 'data-scale', 'data-delay', 'data-easing
 
 const DEFAULTS = {
   orientation: 'vertical',
-  scale: '1.2',
+  scale: '1.4',
   delay: '0',
   easing: 'ease-out',
 };

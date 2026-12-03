@@ -62,7 +62,7 @@ Every option is an optional `data-*` attribute on the element:
 | Attribute          | Values                                                 | Default    | What it does                                    |
 | ------------------ | ------------------------------------------------------ | ---------- | ----------------------------------------------- |
 | `data-orientation` | `vertical`, `horizontal`                               | `vertical` | Direction in which the image moves.             |
-| `data-scale`       | number greater than 1, up to 3                         | `1.2`      | How much the image is enlarged; sets the range of movement. |
+| `data-scale`       | number greater than 1, up to 3                         | `1.4`      | How much the image is enlarged; sets the range of movement. |
 | `data-delay`       | seconds, from 0 to 2                                   | `0`        | How long the image takes to catch up with the scroll. |
 | `data-easing`      | `linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out` | `ease-out` | Curve used while catching up (when a delay is set). |
 

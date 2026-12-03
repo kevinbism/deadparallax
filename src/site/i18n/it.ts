@@ -215,8 +215,8 @@ export const it: Dictionary = {
   'docs.scale.text': 'Ingrandisce l’immagine. La dimensione in più è lo spazio in cui l’immagine può muoversi senza scoprire un bordo.',
   'docs.scale.meta': `
             <div><dt>Valori</dt><dd>numero &gt; 1 (max 3)</dd></div>
-            <div><dt>Predefinito</dt><dd>1.2</dd></div>
-            <div><dt>Valore non valido</dt><dd>→ 1.2 · sopra 3 → 3</dd></div>
+            <div><dt>Predefinito</dt><dd>1.4</dd></div>
+            <div><dt>Valore non valido</dt><dd>→ 1.4 · sopra 3 → 3</dd></div>
           `,
   'docs.scale.travel':
     'L’immagine si sposta di <code>±(scale − 1) × size / 2</code> pixel, dove <em>size</em> è l’altezza (verticale) o la larghezza (orizzontale) dell’immagine. Un’immagine alta 500&nbsp;px con <code>data-scale="1.2"</code> si sposta di 50&nbsp;px in ciascuna direzione mentre attraversa il viewport. I valori sono numeri semplici: <code>"1.5"</code> è valido, <code>"1.5x"</code> e <code>"150%"</code> no.',

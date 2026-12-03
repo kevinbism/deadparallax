@@ -18,7 +18,7 @@ describe('parseConfig', () => {
       delay: DEFAULT_DELAY,
       easing: DEFAULT_EASING,
     });
-    expect(DEFAULT_SCALE).toBe(1.2);
+    expect(DEFAULT_SCALE).toBe(1.4);
     expect(DEFAULT_DELAY).toBe(0);
     expect(DEFAULT_EASING).toBe('ease-out');
   });

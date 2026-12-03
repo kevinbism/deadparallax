@@ -53,11 +53,11 @@ test.describe('image targets', () => {
       const el = page.locator(`#${id}`);
       await el.scrollIntoViewIfNeeded();
       await expect.poll(() => readTransform(el)).not.toBeNull();
-      // Vertical (x stays 0), scale 1.2, delay 0 (exactly on target, see geometry test).
+      // Vertical (x stays 0), scale 1.4, delay 0 (exactly on target, see geometry test).
       const t = (await readTransform(el))!;
-      expect(t.s).toBe(1.2);
+      expect(t.s).toBe(1.4);
       expect(t.x).toBe(0);
-      await expect.poll(async () => Math.abs((await readTransform(el))!.y - (await expectedImageOffset(el, 1.2, false)))).toBeLessThan(0.6);
+      await expect.poll(async () => Math.abs((await readTransform(el))!.y - (await expectedImageOffset(el, 1.4, false)))).toBeLessThan(0.6);
     });
   }
 
