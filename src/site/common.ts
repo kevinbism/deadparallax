@@ -213,8 +213,15 @@ const setupScrollSpy = (): void => {
     schedule();
   });
 
-  readPadding();
-  update();
+  // First measurement when the page is idle: run now (a module script executes
+  // before the first paint) these reads would force the whole first layout early,
+  // and right after the paint fonts and the parallax layers are still settling.
+  afterFirstPaint(() =>
+    idle(() => {
+      readPadding();
+      update();
+    }),
+  );
 };
 
 /**
@@ -304,7 +311,36 @@ export const updateRangeFill = (input: HTMLInputElement): void => {
   input.style.setProperty('--fill', `${((Number(input.value) - min) / (max - min)) * 100}%`);
 };
 
+/** Run `task` once the next frame has been painted. */
+const afterFirstPaint = (task: () => void): void => {
+  requestAnimationFrame(() => setTimeout(task));
+};
+
+/** Run `task` when the main thread is idle (Safari has no requestIdleCallback). */
+const idle = (task: () => void): void => {
+  if ('requestIdleCallback' in window) requestIdleCallback(task, { timeout: 1000 });
+  else setTimeout(task, 200);
+};
+
+/**
+ * Runs DeadParallax after the first paint. The page preloads the real, built file
+ * (`<link rel="preload" as="script" data-dp-library>`); started by a deferred
+ * `<script>` it ran before the first paint, and its first reads (viewport height,
+ * computed backgrounds) forced the page's whole first style and layout pass early.
+ * The hero background looks the same before and after (see `.hero` in pages.css).
+ */
+const loadLibrary = (): void => {
+  const link = document.querySelector<HTMLLinkElement>('link[data-dp-library]');
+  if (!link) return;
+  afterFirstPaint(() => {
+    const script = document.createElement('script');
+    script.src = link.href;
+    document.head.append(script);
+  });
+};
+
 export const setupCommon = (): void => {
+  loadLibrary();
   setupAnalytics();
   setupNavigation();
   setupLanguage();

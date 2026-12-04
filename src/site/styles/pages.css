@@ -29,8 +29,8 @@
 }
 
 /*
- * No zoom jump on load. DeadParallax is a deferred script, so the browser can paint the
- * hero before it runs; the library then moves the background onto a layer enlarged by
+ * No zoom jump on load. The site starts DeadParallax after the first paint (loadLibrary in
+ * common.ts), so the hero is always painted before it runs; the library then moves the background onto a layer enlarged by
  * data-dp-scale, and writes that scale only on its first animation frame. Until then:
  *  - before the layer exists, the host shows its background through an already-scaled
  *    ::before (size 0 hides the host's own copy; the library reads the real values later,

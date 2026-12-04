@@ -35,8 +35,10 @@
       fetchpriority="high"
     />
     <script type="module" src="./src/site/main.ts"></script>
-    <!-- The real, built library — the same file offered for download below. -->
-    <script src="./deadparallax.min.js" defer></script>
+    <!-- The real, built library (the same file offered for download). Fetched now, run after the first
+         paint by setupCommon (src/site/common.ts): run at DOMContentLoaded it forced the page's whole
+         first layout. vite-ignore: Vite must not rewrite or copy this URL. -->
+    <link rel="preload" as="script" href="./deadparallax.min.js" data-dp-library vite-ignore />
   </head>
   <body>
     <a data-i18n="common.skip" class="skip-link" href="#main">Skip to content</a>

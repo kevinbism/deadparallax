@@ -17,7 +17,10 @@
     <link rel="preload" as="font" type="font/woff2" href="../node_modules/@fontsource/unbounded/files/unbounded-latin-800-normal.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="../node_modules/@fontsource/unbounded/files/unbounded-latin-700-normal.woff2" crossorigin />
     <script type="module" src="../src/site/docs.ts"></script>
-    <script src="../deadparallax.min.js" defer></script>
+    <!-- The real, built library (the same file offered for download). Fetched now, run after the first
+         paint by setupCommon (src/site/common.ts): run at DOMContentLoaded it forced the page's whole
+         first layout. vite-ignore: Vite must not rewrite or copy this URL. -->
+    <link rel="preload" as="script" href="../deadparallax.min.js" data-dp-library vite-ignore />
   </head>
   <body>
     <a data-i18n="common.skip" class="skip-link" href="#main">Skip to content</a>
