@@ -1,3 +1,4 @@
+import { setupAnalytics } from './analytics.ts';
 import { LANG_STORAGE_KEY } from './i18n/localize.ts';
 import { t } from './i18n/ui.ts';
 
@@ -304,6 +305,7 @@ export const updateRangeFill = (input: HTMLInputElement): void => {
 };
 
 export const setupCommon = (): void => {
+  setupAnalytics();
   setupNavigation();
   setupLanguage();
   setupScrollSpy();
