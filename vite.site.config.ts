@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
+import { addCsp } from './src/site/csp.ts';
 import { dedent, escapeHtml, highlight } from './src/site/highlight.ts';
 import { it } from './src/site/i18n/it.ts';
 import { describePage, localizeHtml, PAGES, type Locale } from './src/site/i18n/localize.ts';
@@ -175,10 +176,20 @@ const i18n = (): Plugin => {
   };
 };
 
+/**
+ * Content Security Policy `<meta>` with the hashes of each built page's inline scripts (src/site/csp.ts).
+ * Build only: the dev server injects inline styles and scripts of its own (HMR).
+ */
+const csp = (): Plugin => ({
+  name: 'deadparallax-csp',
+  apply: 'build',
+  transformIndexHtml: { order: 'post', handler: (html) => addCsp(html) },
+});
+
 export default defineConfig({
   root,
   base: './',
-  plugins: [i18n(), snippets(), libraryArtifact()],
+  plugins: [i18n(), snippets(), libraryArtifact(), csp()],
   build: {
     outDir: 'dist-site',
     emptyOutDir: true,

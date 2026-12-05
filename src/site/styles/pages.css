@@ -337,6 +337,14 @@
   margin-bottom: var(--space-7);
 }
 
+.subsection--mt-8 {
+  margin-top: var(--space-8);
+}
+
+.subsection--mt-10 {
+  margin-top: var(--space-10);
+}
+
 /* ───────── Playground ───────── */
 
 .playground__grid {

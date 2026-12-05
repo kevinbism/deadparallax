@@ -838,6 +838,10 @@ input[type='range']::-moz-range-thumb {
   gap: var(--space-6);
 }
 
+.site-footer__text {
+  margin-top: var(--space-2);
+}
+
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;
