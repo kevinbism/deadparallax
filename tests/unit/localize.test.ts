@@ -91,7 +91,7 @@ describe('localizeHtml', () => {
     expect(html).toContain('<a data-lang-link="it" lang="it" href="./" aria-current="page">Italiano</a>');
     expect(html).toContain('<span data-lang-current>Italiano</span>');
     expect(html).toContain('{"en":"../../docs/"}');
-    expect(html).not.toContain('rel="canonical"');
+    expect(html).not.toContain('rel="canonical"'); // Added by seo.ts, not here.
   });
 
   it('finds links formatted over several lines, attributes in any order', () => {
@@ -130,13 +130,6 @@ describe('localizeHtml', () => {
     expect(() => localizeHtml(page(unknown), { locale: 'en', page: '', dict })).toThrow(/Unknown locale link "fr"/);
     const nameless = SWITCH.replace(' data-lang-current', '');
     expect(() => localizeHtml(page(nameless), { locale: 'en', page: '', dict })).toThrow(/no data-lang-current/);
-  });
-
-  it('adds canonical and hreflang links when the production origin is known', () => {
-    const html = localizeHtml(page(''), { locale: 'en', page: 'docs/', dict, siteUrl: 'https://example.com' });
-    expect(html).toContain('<link rel="canonical" href="https://example.com/docs/" />');
-    expect(html).toContain('<link rel="alternate" hreflang="it" href="https://example.com/it/docs/" />');
-    expect(html).toContain('<link rel="alternate" hreflang="x-default" href="https://example.com/docs/" />');
   });
 });
 

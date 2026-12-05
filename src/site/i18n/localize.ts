@@ -142,12 +142,10 @@ export interface LocalizeOptions {
   dict: Dictionary;
   /** Collects every key referenced by the source, to detect unused translations. */
   usedKeys?: Set<string> | undefined;
-  /** Production origin (no trailing slash) for canonical/hreflang links; omitted when unknown. */
-  siteUrl?: string | undefined;
 }
 
 export const localizeHtml = (source: string, options: LocalizeOptions): string => {
-  const { locale, page, dict, siteUrl } = options;
+  const { locale, page, dict } = options;
   const used = options.usedKeys ?? new Set<string>();
   const translate = locale === DEFAULT_LOCALE ? null : (key: string) => lookup(dict, key);
   const here = pageDir(page, locale);
@@ -185,20 +183,14 @@ export const localizeHtml = (source: string, options: LocalizeOptions): string =
   });
 
   // Head: return visitors to the language they chose, before anything renders.
+  // (Canonical, hreflang and the other SEO tags are added afterwards by src/site/seo.ts.)
   const others = Object.fromEntries(
     LOCALES.filter((other) => other !== locale).map((other) => [other, relativeUrl(here, pageDir(page, other))]),
   );
   const redirect =
     `<script>try{var l=localStorage.getItem(${JSON.stringify(LANG_STORAGE_KEY)}),m=${JSON.stringify(others)};` +
     `if(l&&Object.prototype.hasOwnProperty.call(m,l))location.replace(m[l]+location.hash)}catch(e){}</script>`;
-  const links = siteUrl
-    ? [
-        `<link rel="canonical" href="${siteUrl}/${here}" />`,
-        ...LOCALES.map((other) => `<link rel="alternate" hreflang="${other}" href="${siteUrl}/${pageDir(page, other)}" />`),
-        `<link rel="alternate" hreflang="x-default" href="${siteUrl}/${pageDir(page, DEFAULT_LOCALE)}" />`,
-      ]
-    : [];
   const charset = /<meta\s+charset="[^"]*"\s*\/?>/;
   if (!charset.test(html)) throw new Error('Source page has no <meta charset>');
-  return html.replace(charset, (meta) => [meta, redirect, ...links].join('\n    '));
+  return html.replace(charset, (meta) => `${meta}\n    ${redirect}`);
 };

@@ -5,6 +5,7 @@ import { dedent, escapeHtml, highlight } from './src/site/highlight.ts';
 import { it } from './src/site/i18n/it.ts';
 import { describePage, localizeHtml, PAGES, type Locale } from './src/site/i18n/localize.ts';
 import { uiString } from './src/site/i18n/ui.ts';
+import { addSeo, robotsTxt, sitemapXml, type Project } from './src/site/seo.ts';
 
 const root = import.meta.dirname;
 const LIBRARY = resolve(root, 'dist/deadparallax.min.js');
@@ -13,8 +14,30 @@ const FILE_NAME = 'deadparallax.min.js';
 /** English source of every page; the other locales are generated from these. */
 const SOURCES = PAGES.map((page) => resolve(root, page, 'index.html'));
 const PRODUCTION_HOST = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-/** Origin for canonical/hreflang links: `SITE_URL`, or the Vercel production domain at build time. */
-const SITE_URL = (process.env.SITE_URL ?? (PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : undefined))?.replace(/\/+$/, '');
+/**
+ * Production origin for canonical/hreflang links, Open Graph, schema.org, sitemap and robots.txt
+ * (all need absolute URLs): `SITE_URL`, else the Vercel production domain at build time, else the
+ * current production site. Preview deployments also point at production: that is the canonical copy.
+ */
+const SITE_URL = (process.env.SITE_URL ?? (PRODUCTION_HOST ? `https://${PRODUCTION_HOST}` : 'https://deadparallax.vercel.app')).replace(/\/+$/, '');
+
+const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as {
+  version: string;
+  license: string;
+  author: { name: string; url: string };
+  repository: { url: string };
+};
+const PROJECT: Project = {
+  name: 'DeadParallax',
+  version: pkg.version,
+  authorName: pkg.author.name,
+  authorUrl: pkg.author.url,
+  repositoryUrl: pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, ''),
+  license: pkg.license,
+};
+
+/** Site-root files for crawlers, emitted by the build (and served in dev). */
+const SEO_FILES: Record<string, string> = { 'sitemap.xml': sitemapXml(SITE_URL), 'robots.txt': robotsTxt(SITE_URL) };
 
 const pageOf = (filename: string) => describePage(relative(root, filename));
 
@@ -112,7 +135,8 @@ const snippets = (): Plugin => ({
  * `it/docs/index.html` are stubs whose content is replaced by their English
  * page translated with `src/site/i18n/it.ts` (see src/site/i18n/localize.ts).
  * Runs first, so translated snippet titles and `{{dp:…}}` tokens are handled
- * by the plugins after it.
+ * by the plugins after it. Also adds the SEO tags of each page (src/site/seo.ts),
+ * read from its translated title and description, and emits sitemap.xml and robots.txt.
  */
 const i18n = (): Plugin => {
   const used = new Set<string>();
@@ -124,14 +148,24 @@ const i18n = (): Plugin => {
       server.watcher.on('change', (file) => {
         if (SOURCES.includes(resolve(file))) server.ws.send({ type: 'full-reload' });
       });
+      server.middlewares.use((req, res, next) => {
+        const source = SEO_FILES[req.url?.split('?')[0]?.slice(1) ?? ''];
+        if (source === undefined) return next();
+        res.setHeader('Content-Type', req.url?.includes('.xml') ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8');
+        res.end(source);
+      });
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
         const { locale, page } = pageOf(ctx.filename);
         const source = locale === 'en' ? html : readFileSync(resolve(root, page, 'index.html'), 'utf8');
-        return localizeHtml(source, { locale, page, dict: it, usedKeys: used, siteUrl: SITE_URL });
+        const localized = localizeHtml(source, { locale, page, dict: it, usedKeys: used });
+        return addSeo(localized, { locale, page, siteUrl: SITE_URL, project: PROJECT });
       },
+    },
+    generateBundle() {
+      for (const [fileName, source] of Object.entries(SEO_FILES)) this.emitFile({ type: 'asset', fileName, source });
     },
     buildEnd(error) {
       if (error) return;
