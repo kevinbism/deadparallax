@@ -337,10 +337,6 @@
   margin-bottom: var(--space-7);
 }
 
-.subsection--mt-8 {
-  margin-top: var(--space-8);
-}
-
 .subsection--mt-10 {
   margin-top: var(--space-10);
 }
@@ -454,13 +450,6 @@
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.viewer__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
 }
 
 /* ───────── Documentation ───────── */

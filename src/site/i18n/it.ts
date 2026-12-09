@@ -16,7 +16,6 @@ export const it: Dictionary = {
   'common.language': 'Lingua',
   'common.attrsUsed': 'Attributi usati',
   'common.copy': 'Copia',
-  'common.loading': 'Caricamento…',
   'common.github': 'DeadParallax su GitHub',
   'nav.demos': 'Demo',
   'nav.performance': 'Prestazioni',
@@ -105,10 +104,6 @@ export const it: Dictionary = {
   'install.script.text': 'In qualsiasi punto della pagina. Si consiglia <code>defer</code>.',
   'install.markup.title': 'Marca i tuoi elementi',
   'install.markup.text': 'Aggiungi la classe. Gli attributi sono facoltativi — i valori predefiniti sono sensati.',
-  'install.file.title': 'Il file vero',
-  'install.file.text':
-    'Questo visualizzatore carica lo stesso identico <code>deadparallax.min.js</code> che gira in questa pagina e che il pulsante di download distribuisce. Niente qui è una copia mantenuta a mano.',
-  'install.file.caption': 'dist/deadparallax.min.js · {{dp:raw-bytes}} byte',
 
   // Docs
   'docs.meta.title': 'Documentazione — DeadParallax',

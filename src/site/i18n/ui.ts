@@ -12,7 +12,6 @@ const en = {
   close: 'Close',
   easingActive: 'Shapes the follow-through while the image catches up.',
   easingIdle: 'Only has an effect when delay is greater than 0.',
-  viewerError: '// Could not load deadparallax.min.js — use the download link above.',
   curve: '{name} curve',
 };
 
@@ -24,7 +23,6 @@ const it: Record<keyof typeof en, string> = {
   close: 'Chiudi',
   easingActive: "Dà forma all'inseguimento mentre l'immagine recupera la posizione.",
   easingIdle: 'Ha effetto solo quando il delay è maggiore di 0.',
-  viewerError: '// Impossibile caricare deadparallax.min.js — usa il link di download qui sopra.',
   curve: 'curva {name}',
 };
 

@@ -435,12 +435,6 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.code__body--wrap {
-  max-height: 420px;
-  white-space: pre-wrap;
-  word-break: break-all;
-}
-
 .tok-tag,
 .tok-selector {
   color: var(--tok-tag);
